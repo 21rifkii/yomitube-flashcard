@@ -1,0 +1,2211 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0d0b18" />
+  <title>YomiTube — Flashcard JP↔ID dari YouTube</title>
+  <style>
+    :root {
+      --bg: #0d0b18;
+      --bg-elev: #161229;
+      --bg-card: #1f1938;
+      --bg-soft: #2a224a;
+      --border: #352c5c;
+      --text: #f1edff;
+      --muted: #a69cc9;
+      --accent: #8b5cf6;
+      --accent-2: #a78bfa;
+      --ok: #2dd4bf;
+      --ok-bg: rgba(45, 212, 191, 0.14);
+      --bad: #fb7185;
+      --bad-bg: rgba(251, 113, 133, 0.14);
+      --warn: #fbbf24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --radius: 14px;
+      --font-jp: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at top right, #1e1640 0%, var(--bg) 52%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, var(--font-jp);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: calc(14px + env(safe-area-inset-top)) 14px calc(92px + env(safe-area-inset-bottom));
+    }
+
+    header.topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #7c3aed, #a78bfa);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-jp);
+      font-weight: 800;
+      font-size: 18px;
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .chip-stat {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .chip-stat strong { color: var(--accent-2); }
+
+    .view { display: none; }
+    .view.active { display: block; animation: fadeIn .18s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin: 10px 0 5px;
+    }
+
+    input[type="text"],
+    input[type="url"],
+    input[type="search"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent-2);
+    }
+
+    textarea {
+      min-height: 118px;
+      resize: vertical;
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .row > .grow { flex: 1 1 180px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 11px 14px;
+      min-height: 44px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform .08s, background .15s, border-color .15s, opacity .15s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #7c3aed, #9333ea);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .btn-ok {
+      background: var(--ok-bg);
+      border-color: rgba(45, 212, 191, 0.4);
+      color: var(--ok);
+    }
+
+    .btn-bad {
+      background: var(--bad-bg);
+      border-color: rgba(251, 113, 133, 0.4);
+      color: var(--bad);
+    }
+
+    .btn-warn {
+      background: var(--warn-bg);
+      border-color: rgba(251, 191, 36, 0.4);
+      color: var(--warn);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--muted);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin: 6px 0 0;
+    }
+
+    .status {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      display: none;
+    }
+
+    .status.show { display: block; }
+    .status.info { background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(167, 139, 250, 0.4); color: #e9ddff; }
+    .status.ok { background: var(--ok-bg); border: 1px solid rgba(45, 212, 191, 0.4); color: var(--ok); }
+    .status.err { background: var(--bad-bg); border: 1px solid rgba(251, 113, 133, 0.4); color: var(--bad); }
+
+    .player-wrap {
+      margin-top: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #000;
+      aspect-ratio: 16 / 9;
+      display: none;
+    }
+
+    .player-wrap.show { display: block; }
+    .player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+    .deck-item {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      margin-bottom: 9px;
+      transition: border-color .15s;
+    }
+
+    .deck-item.selected {
+      border-color: var(--accent-2);
+      background: rgba(139, 92, 246, 0.14);
+    }
+
+    .deck-check {
+      width: 20px;
+      height: 20px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .deck-thumb {
+      width: 78px;
+      height: 44px;
+      border-radius: 7px;
+      object-fit: cover;
+      background: var(--bg);
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .deck-thumb.placeholder {
+      display: grid;
+      place-items: center;
+      font-family: var(--font-jp);
+      font-weight: 700;
+      color: var(--accent-2);
+      font-size: 16px;
+    }
+
+    .deck-body { flex: 1; min-width: 0; }
+
+    .deck-title {
+      font-weight: 700;
+      font-size: 14px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .deck-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin: 4px 0 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-soft);
+      color: var(--accent-2);
+      border: 1px solid var(--border);
+      margin-right: 4px;
+    }
+
+    .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(45, 212, 191, 0.35); }
+
+    .seg {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .seg button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .seg button.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 34px;
+    }
+
+    .toggle-pill.active {
+      border-color: var(--accent-2);
+      color: var(--text);
+      background: rgba(139, 92, 246, 0.2);
+    }
+
+    .flash-stage {
+      perspective: 1000px;
+      margin: 12px 0;
+    }
+
+    .flashcard {
+      background: linear-gradient(160deg, #241c44, #17122e);
+      border: 1px solid #433575;
+      border-radius: 18px;
+      min-height: 290px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      user-select: none;
+    }
+
+    .flash-top {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .jp-main {
+      font-family: var(--font-jp);
+      font-size: clamp(32px, 8vw, 48px);
+      font-weight: 700;
+      line-height: 1.25;
+      margin: 6px 0;
+    }
+
+    .reading-text {
+      font-family: var(--font-jp);
+      font-size: 18px;
+      color: var(--accent-2);
+      margin-bottom: 2px;
+    }
+
+    .romaji-text {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .meaning-main {
+      font-size: clamp(22px, 5vw, 30px);
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 8px 0;
+    }
+
+    .example-box {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px 12px;
+      border-radius: 11px;
+      background: rgba(13, 11, 24, 0.65);
+      border: 1px solid var(--border);
+      text-align: left;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .example-box .ex-jp { font-family: var(--font-jp); font-size: 15px; font-weight: 600; }
+    .example-box .ex-rd { font-family: var(--font-jp); color: var(--accent-2); font-size: 12px; }
+    .example-box .ex-id { color: var(--muted); margin-top: 3px; }
+
+    .rate-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .rate-grid .btn {
+      flex-direction: column;
+      gap: 2px;
+      padding: 9px 4px;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .rate-grid .btn small { font-size: 10px; opacity: 0.85; font-weight: 500; }
+
+    .progress-bar {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg);
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+
+    .progress-bar > div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--ok));
+      width: 0%;
+      transition: width .22s ease;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 14px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      justify-content: flex-start;
+      padding: 13px 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 12px;
+      min-height: 52px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+
+    .quiz-opt .sub { font-size: 12px; color: var(--muted); font-weight: 500; font-family: var(--font-jp); }
+    .quiz-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+    .quiz-opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+
+    .match-board {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .match-col { display: flex; flex-direction: column; gap: 9px; }
+
+    .match-tile {
+      min-height: 68px;
+      padding: 10px 9px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.3;
+      transition: transform .1s, border-color .15s, background .15s, opacity .2s;
+      word-break: break-word;
+    }
+
+    .match-tile.jp { font-family: var(--font-jp); font-size: 18px; }
+    .match-tile .sub { font-size: 11px; color: var(--accent-2); font-weight: 500; margin-top: 2px; }
+    .match-tile.selected { border-color: var(--accent-2); background: rgba(139, 92, 246, 0.28); transform: scale(1.02); }
+    .match-tile.matched { opacity: 0.28; border-color: var(--ok); background: var(--ok-bg); pointer-events: none; }
+    .match-tile.wrong { border-color: var(--bad); background: var(--bad-bg); animation: shake .28s ease; }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .summary-box {
+      text-align: center;
+      padding: 18px 10px;
+    }
+
+    .summary-score {
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--accent-2);
+      margin: 4px 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(17, 14, 32, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    nav.bottom-nav button {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 7px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    nav.bottom-nav button .ico { font-size: 18px; line-height: 1; }
+    nav.bottom-nav button.active { color: #fff; background: rgba(139, 92, 246, 0.22); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 4, 12, 0.78);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 720px;
+      max-height: 86vh;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 12px 15px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .word-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(53, 44, 92, 0.6);
+    }
+
+    .word-row:last-child { border-bottom: 0; }
+    .word-row .w-jp { font-family: var(--font-jp); font-size: 17px; font-weight: 700; }
+    .word-row .w-sub { font-size: 12px; color: var(--accent-2); font-family: var(--font-jp); }
+    .word-row .w-id { font-size: 13px; color: var(--text); margin-top: 2px; }
+
+    .toast {
+      position: fixed;
+      top: calc(16px + env(safe-area-inset-top));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #2b2152;
+      border: 1px solid var(--accent-2);
+      color: #fff;
+      padding: 9px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      display: none;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">読</div>
+        <div>
+          <h1>YomiTube</h1>
+          <small>Flashcard JP↔ID dari YouTube</small>
+        </div>
+      </div>
+      <div class="chip-stat" id="globalStat"><strong>0</strong> kata aktif</div>
+    </header>
+
+    <!-- TAB 1: VIDEO & DECK -->
+    <section class="view active" id="view-decks">
+      <div class="panel">
+        <div class="panel-title">
+          <span>Tambah Video YouTube</span>
+          <span class="badge">Auto + Manual</span>
+        </div>
+
+        <label class="field-label" for="ytUrl">Link YouTube (bisa video biasa, Shorts, atau link youtu.be)</label>
+        <div class="row">
+          <input class="grow" type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=..." />
+          <button class="btn btn-primary" id="btnFetchTranscript" type="button">Ambil Transkrip</button>
+        </div>
+
+        <div class="status" id="ytStatus"></div>
+
+        <div class="player-wrap" id="playerWrap">
+          <iframe
+            id="ytPlayer"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            title="Pemutar YouTube"
+          ></iframe>
+        </div>
+
+        <label class="field-label" for="deckTitle">Judul Deck</label>
+        <input type="text" id="deckTitle" placeholder="Otomatis dari judul video atau isi sendiri" />
+
+        <label class="field-label" for="transcriptInput">Transkrip Jepang (otomatis terisi atau tempel manual)</label>
+        <textarea
+          id="transcriptInput"
+          placeholder="Di YouTube: buka Deskripsi → Tampilkan transkrip → salin lalu tempel di sini. Atau mode offline: satu baris per kata dengan format kanji|baca|arti"
+        ></textarea>
+
+        <div class="grid-2" style="margin-top: 8px;">
+          <div>
+            <label class="field-label" for="maxCards">Maks. Kosakata</label>
+            <select id="maxCards">
+              <option value="15">15 kata</option>
+              <option value="25">25 kata</option>
+              <option value="30" selected>30 kata</option>
+              <option value="45">45 kata</option>
+              <option value="60">60 kata</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="targetLevel">Target Level</label>
+            <select id="targetLevel">
+              <option value="Semua level">Semua level</option>
+              <option value="N5-N4 (pemula)" selected>N5–N4 (Pemula)</option>
+              <option value="N4-N3 (dasar-menengah)">N4–N3 (Dasar–Menengah)</option>
+              <option value="N3+ (menengah ke atas)">N3+ (Menengah+)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row" style="margin-top: 12px;">
+          <button class="btn btn-primary grow" id="btnGenerateAI" type="button">Buat Flashcard dengan AI</button>
+          <button class="btn btn-ghost" id="btnImportManual" type="button">Parse Manual (Offline)</button>
+        </div>
+        <p class="hint">
+          Mode offline tanpa API key: isi satu kata per baris dengan format <code>kanji|hiragana|arti</code> (atau tempel teks tab seperti ekspor Anki).
+        </p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title">
+          <span>Deck Tersimpan</span>
+          <div class="row">
+            <button class="btn btn-sm btn-ghost" id="btnSelectAllDecks" type="button">Pilih Semua</button>
+            <button class="btn btn-sm btn-ghost" id="btnClearDeckSel" type="button">Kosongkan</button>
+          </div>
+        </div>
+        <p class="hint" style="margin-top: 0; margin-bottom: 10px;">
+          Centang satu atau gabungan beberapa deck untuk dipakai di Flashcard, Kuis, dan Matching.
+        </p>
+        <div id="deckList"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-title"><span>Backup Data (Offline JSON)</span></div>
+        <div class="row">
+          <button class="btn grow" id="btnExportJson" type="button">Export Backup JSON</button>
+          <button class="btn grow" id="btnImportJsonTrigger" type="button">Import Backup JSON</button>
+          <input type="file" id="importJsonFile" accept=".json,application/json" style="display:none;" />
+        </div>
+        <p class="hint">Semua deck dan progres SRS tersimpan lokal di browser (localStorage).</p>
+      </div>
+    </section>
+
+    <!-- TAB 2: FLASHCARD -->
+    <section class="view" id="view-flash">
+      <div class="panel">
+        <div class="row" style="justify-content: space-between;">
+          <div class="seg" id="flashDirSeg">
+            <button type="button" data-dir="jp-id" class="active">JP → ID</button>
+            <button type="button" data-dir="id-jp">ID → JP</button>
+          </div>
+          <div class="row">
+            <button type="button" class="toggle-pill active" id="toggleFurigana">Furigana</button>
+            <button type="button" class="toggle-pill" id="toggleRomaji">Romaji</button>
+          </div>
+        </div>
+        <div class="row" style="justify-content: space-between; margin-top: 10px;">
+          <button type="button" class="toggle-pill active" id="toggleDueOnly">Prioritas Jatuh Tempo</button>
+          <button type="button" class="btn btn-sm btn-ghost" id="btnFlashRestart">Acak Ulang</button>
+        </div>
+      </div>
+
+      <div id="flashContainer"></div>
+    </section>
+
+    <!-- TAB 3: KUIS PILIHAN GANDA -->
+    <section class="view" id="view-quiz">
+      <div class="panel">
+        <div class="panel-title"><span>Kuis Pilihan Ganda / Tebak Arti</span></div>
+        <div class="row" style="justify-content: space-between;">
+          <div class="seg" id="quizDirSeg">
+            <button type="button" data-dir="jp-id" class="active">JP → ID</button>
+            <button type="button" data-dir="id-jp">ID → JP</button>
+          </div>
+          <select id="quizCount" style="width: auto; min-width: 120px; padding: 8px 10px; font-size: 14px;">
+            <option value="10">10 soal</option>
+            <option value="15" selected>15 soal</option>
+            <option value="20">20 soal</option>
+            <option value="25">25 soal</option>
+            <option value="all">Semua</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btnStartQuiz">Mulai Kuis</button>
+        </div>
+        <p class="hint">Benar 3× berturut-turut per arah = status <strong>Dikuasai</strong>. Salah mereset streak ke 0.</p>
+      </div>
+
+      <div id="quizContainer"></div>
+    </section>
+
+    <!-- TAB 4: MATCHING -->
+    <section class="view" id="view-match">
+      <div class="panel">
+        <div class="panel-title"><span>Matching Game (2 Arah)</span></div>
+        <div class="row" style="justify-content: space-between;">
+          <div class="seg" id="matchDirSeg">
+            <button type="button" data-dir="jp-id" class="active">JP → ID</button>
+            <button type="button" data-dir="id-jp">ID → JP</button>
+          </div>
+          <select id="matchCount" style="width: auto; min-width: 120px; padding: 8px 10px; font-size: 14px;">
+            <option value="10" selected>10 pasang</option>
+            <option value="15">15 pasang</option>
+            <option value="20">20 pasang</option>
+            <option value="25">25 pasang</option>
+            <option value="all">Semua</option>
+          </select>
+          <button type="button" class="btn btn-primary" id="btnStartMatch">Mulai</button>
+        </div>
+        <p class="hint">Papan dibagi per 5 pasang agar nyaman di layar HP. Ketuk kata Jepang untuk audio <code>ja-JP</code>.</p>
+      </div>
+
+      <div id="matchContainer"></div>
+    </section>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav" aria-label="Menu Utama">
+    <button type="button" class="active" data-tab="decks"><span class="ico">🎬</span><span>Video</span></button>
+    <button type="button" data-tab="flash"><span class="ico">🃏</span><span>Flashcard</span></button>
+    <button type="button" data-tab="quiz"><span class="ico">❓</span><span>Kuis</span></button>
+    <button type="button" data-tab="match"><span class="ico">🧩</span><span>Matching</span></button>
+  </nav>
+
+  <!-- MODAL DAFTAR KATA -->
+  <div class="modal-backdrop" id="wordsModal">
+    <div class="modal">
+      <div class="modal-head">
+        <strong id="modalTitle" style="font-size:15px;">Daftar Kata</strong>
+        <button type="button" class="btn btn-sm btn-ghost" id="btnCloseModal">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <input type="search" id="modalSearch" placeholder="Cari kanji, hiragana, atau arti Indonesia..." style="margin-bottom:10px;" />
+        <div id="modalWordList"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      const STORAGE_KEY = 'yomitube_flash_v1';
+      const DAY_MS = 86400000;
+
+      const SAMPLE_DECK = {
+        id: 'deck_sample_starter',
+        videoId: '',
+        url: '',
+        title: 'Contoh Kosakata Immersion Harian (Bisa Dihapus)',
+        author: 'Starter',
+        createdAt: Date.now(),
+        transcript: '',
+        cards: [
+          { jp: 'おかえり', reading: 'おかえり', romaji: 'okaeri', meaning: 'selamat datang kembali (pulang)', pos: 'ungkapan', level: 'N5', exampleJp: 'けんさん、おかえり！', exampleReading: 'けんさん、おかえり！', exampleId: 'Ken-san, selamat pulang!', timestamp: null },
+          { jp: 'ただいま', reading: 'ただいま', romaji: 'tadaima', meaning: 'aku pulang', pos: 'ungkapan', level: 'N5', exampleJp: 'ただいま帰りました。', exampleReading: 'ただいま かえりました。', exampleId: 'Aku baru saja pulang.', timestamp: null },
+          { jp: '食べる', reading: 'たべる', romaji: 'taberu', meaning: 'makan', pos: 'kata kerja', level: 'N5', exampleJp: '朝ごはんを食べます。', exampleReading: 'あさごはんを たべます。', exampleId: 'Makan sarapan pagi.', timestamp: null },
+          { jp: '飲む', reading: 'のむ', romaji: 'nomu', meaning: 'minum', pos: 'kata kerja', level: 'N5', exampleJp: '水を飲みたいです。', exampleReading: 'みずを のみたいです。', exampleId: 'Ingin minum air.', timestamp: null },
+          { jp: '帰る', reading: 'かえる', romaji: 'kaeru', meaning: 'pulang', pos: 'kata kerja', level: 'N5', exampleJp: 'もう家に帰ろう。', exampleReading: 'もう いえに かえろう。', exampleId: 'Ayo pulang ke rumah sekarang.', timestamp: null },
+          { jp: '疲れる', reading: 'つかれる', romaji: 'tsukareru', meaning: 'lelah / capek', pos: 'kata kerja', level: 'N4', exampleJp: '今日はちょっと疲れました。', exampleReading: 'きょうは ちょっと つかれました。', exampleId: 'Hari ini agak capek.', timestamp: null },
+          { jp: '天気', reading: 'てんき', romaji: 'tenki', meaning: 'cuaca', pos: 'kata benda', level: 'N5', exampleJp: '今日はいい天気ですね。', exampleReading: 'きょうは いいてんきですね。', exampleId: 'Hari ini cuacanya bagus ya.', timestamp: null },
+          { jp: '時間', reading: 'じかん', romaji: 'jikan', meaning: 'waktu / jam', pos: 'kata benda', level: 'N5', exampleJp: '時間がありません。', exampleReading: 'じかんが ありません。', exampleId: 'Tidak ada waktu.', timestamp: null },
+          { jp: '美味しい', reading: 'おいしい', romaji: 'oishii', meaning: 'enak / lezat', pos: 'kata sifat-i', level: 'N5', exampleJp: 'このラーメンは美味しいです。', exampleReading: 'この ラーメンは おいしいです。', exampleId: 'Ramen ini enak.', timestamp: null },
+          { jp: '大丈夫', reading: 'だいじょうぶ', romaji: 'daijoubu', meaning: 'tidak apa-apa / aman', pos: 'kata sifat-na', level: 'N5', exampleJp: '大丈夫ですか？', exampleReading: 'だいじょうぶですか？', exampleId: 'Apa kamu tidak apa-apa?', timestamp: null }
+        ].map((c, idx) => normalizeCard({ ...c, id: `sample_${idx}` }))
+      };
+
+      const $ = (id) => document.getElementById(id);
+
+      let state = loadState();
+      let currentTab = 'decks';
+      let currentVideoMeta = { videoId: '', url: '', title: '', author: '' };
+      let modalDeckId = null;
+
+      let flashSession = { queue: [], index: 0, flipped: false, reviewed: 0 };
+      let quizSession = null;
+      let matchSession = null;
+      let matchTimer = null;
+      let toastTimer = null;
+
+      function emptySrs() {
+        return { reps: 0, interval: 0, ease: 2.5, due: 0, streak: 0 };
+      }
+
+      function normalizeCard(raw) {
+        return {
+          id: raw.id && typeof raw.id === 'string' && !raw.id.includes(' ')
+            ? raw.id
+            : `c_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+          jp: String(raw.jp || '').trim(),
+          reading: String(raw.reading || raw.jp || '').trim(),
+          romaji: String(raw.romaji || '').trim(),
+          meaning: String(raw.meaning || '').trim(),
+          pos: String(raw.pos || 'ungkapan').trim().toLowerCase(),
+          level: String(raw.level || 'Harian').trim(),
+          exampleJp: String(raw.exampleJp || '').trim(),
+          exampleReading: String(raw.exampleReading || '').trim(),
+          exampleId: String(raw.exampleId || '').trim(),
+          timestamp: Number.isFinite(raw.timestamp) ? raw.timestamp : null,
+          srsJpId: { ...emptySrs(), ...(raw.srsJpId || {}) },
+          srsIdJp: { ...emptySrs(), ...(raw.srsIdJp || {}) }
+        };
+      }
+
+      function defaultState() {
+        return {
+          decks: [SAMPLE_DECK],
+          selectedDeckIds: [SAMPLE_DECK.id],
+          settings: {
+            showFurigana: true,
+            showRomaji: false,
+            prioritizeDue: true,
+            flashDir: 'jp-id',
+            quizDir: 'jp-id',
+            quizCount: '15',
+            matchDir: 'jp-id',
+            matchCount: '10'
+          }
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultState();
+          const parsed = JSON.parse(raw);
+          if (!parsed || !Array.isArray(parsed.decks)) return defaultState();
+          parsed.decks = parsed.decks.map((d) => ({
+            ...d,
+            cards: Array.isArray(d.cards) ? d.cards.map(normalizeCard) : []
+          }));
+          const validIds = new Set(parsed.decks.map((d) => d.id));
+          parsed.selectedDeckIds = (Array.isArray(parsed.selectedDeckIds) ? parsed.selectedDeckIds : []).filter((id) => validIds.has(id));
+          if (parsed.selectedDeckIds.length === 0 && parsed.decks.length > 0) {
+            parsed.selectedDeckIds = [parsed.decks[0].id];
+          }
+          parsed.settings = { ...defaultState().settings, ...(parsed.settings || {}) };
+          return parsed;
+        } catch {
+          return defaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          showToast('Penyimpanan browser penuh. Export JSON untuk backup.');
+        }
+        updateHeaderStat();
+      }
+
+      function esc(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = a[i];
+          a[i] = a[j];
+          a[j] = tmp;
+        }
+        return a;
+      }
+
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(sec || 0));
+        const m = Math.floor(s / 60);
+        const r = s % 60;
+        return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+      }
+
+      function extractVideoIdClient(input) {
+        const raw = String(input || '').trim();
+        if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+        const m = raw.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([a-zA-Z0-9_-]{11})/);
+        return m ? m[1] : '';
+      }
+
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function setYtStatus(kind, msg) {
+        const el = $('ytStatus');
+        if (!msg) {
+          el.className = 'status';
+          el.textContent = '';
+          return;
+        }
+        el.className = `status show ${kind}`;
+        el.textContent = msg;
+      }
+
+      function speakJa(text) {
+        if (!text || typeof window.speechSynthesis === 'undefined') return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ja-JP';
+          utter.rate = 0.92;
+          const voices = window.speechSynthesis.getVoices() || [];
+          const jaVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ja'));
+          if (jaVoice) utter.voice = jaVoice;
+          window.speechSynthesis.speak(utter);
+        } catch {
+          // silent fallback on restricted mobile contexts
+        }
+      }
+
+      function showPlayer(videoId, startSec = 0, autoplay = false) {
+        const wrap = $('playerWrap');
+        const iframe = $('ytPlayer');
+        if (!videoId || !/^[a-zA-Z0-9_-]{11}$/.test(videoId)) {
+          wrap.classList.remove('show');
+          iframe.src = 'about:blank';
+          return;
+        }
+        const params = new URLSearchParams({ rel: '0', playsinline: '1' });
+        if (startSec > 0) params.set('start', String(Math.floor(startSec)));
+        if (autoplay) params.set('autoplay', '1');
+        iframe.src = `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+        wrap.classList.add('show');
+      }
+
+      function getSrs(card, dir) {
+        return dir === 'id-jp' ? card.srsIdJp : card.srsJpId;
+      }
+
+      function applySrs(card, dir, quality) {
+        const srs = getSrs(card, dir);
+        const now = Date.now();
+        if (quality === 0) {
+          srs.reps = 0;
+          srs.interval = 0;
+          srs.streak = 0;
+          srs.ease = Math.max(1.3, (srs.ease || 2.5) - 0.2);
+          srs.due = now + 60000;
+        } else {
+          srs.streak = (srs.streak || 0) + 1;
+          if (srs.reps === 0) {
+            srs.interval = quality === 1 ? 0.5 : quality === 2 ? 1 : 3;
+          } else if (srs.reps === 1) {
+            srs.interval = quality === 1 ? 1 : quality === 2 ? 3 : 6;
+          } else {
+            const mult = quality === 1 ? 1.2 : quality === 2 ? (srs.ease || 2.5) : (srs.ease || 2.5) * 1.3;
+            srs.interval = Math.round(srs.interval * mult * 10) / 10;
+          }
+          srs.ease = Math.max(1.3, (srs.ease || 2.5) + (quality === 1 ? -0.15 : quality === 2 ? 0 : 0.15));
+          srs.reps += 1;
+          srs.due = now + Math.round(srs.interval * DAY_MS);
+        }
+        saveState();
+      }
+
+      function getSelectedPool() {
+        const selectedSet = new Set(state.selectedDeckIds);
+        const items = [];
+        for (const deck of state.decks) {
+          if (!selectedSet.has(deck.id)) continue;
+          for (const card of deck.cards) {
+            items.push({ deckId: deck.id, deckTitle: deck.title, videoId: deck.videoId, card });
+          }
+        }
+        return items;
+      }
+
+      function getAllPool() {
+        const items = [];
+        for (const deck of state.decks) {
+          for (const card of deck.cards) {
+            items.push({ deckId: deck.id, deckTitle: deck.title, videoId: deck.videoId, card });
+          }
+        }
+        return items;
+      }
+
+      function updateHeaderStat() {
+        const count = getSelectedPool().length;
+        $('globalStat').innerHTML = `<strong>${count}</strong> kata aktif`;
+      }
+
+      function switchTab(tab) {
+        currentTab = tab;
+        document.querySelectorAll('.view').forEach((el) => el.classList.remove('active'));
+        const target = $(`view-${tab}`);
+        if (target) target.classList.add('active');
+        document.querySelectorAll('nav.bottom-nav button').forEach((b) => {
+          b.classList.toggle('active', b.dataset.tab === tab);
+        });
+        if (tab === 'flash') {
+          if (flashSession.queue.length === 0) initFlashSession();
+          renderFlash();
+        } else if (tab === 'quiz' && !quizSession) {
+          renderQuizIdle();
+        } else if (tab === 'match' && !matchSession) {
+          renderMatchIdle();
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+
+      function renderDecks() {
+        const listEl = $('deckList');
+        if (state.decks.length === 0) {
+          listEl.innerHTML = '<div class="empty-state">Belum ada deck. Tempel link YouTube di atas lalu buat flashcard pertamamu.</div>';
+          return;
+        }
+        const selectedSet = new Set(state.selectedDeckIds);
+        listEl.innerHTML = state.decks
+          .map((deck) => {
+            const isSel = selectedSet.has(deck.id);
+            const total = deck.cards.length;
+            const mastered = deck.cards.filter((c) => (c.srsJpId?.streak || 0) >= 3).length;
+            const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+            const thumbHtml = deck.videoId
+              ? `<img class="deck-thumb" src="https://img.youtube.com/vi/${esc(deck.videoId)}/mqdefault.jpg" alt="" loading="lazy" />`
+              : `<div class="deck-thumb placeholder">単</div>`;
+            return `
+              <div class="deck-item ${isSel ? 'selected' : ''}">
+                <input class="deck-check" type="checkbox" data-act="toggle-deck" data-deck-id="${esc(deck.id)}" ${isSel ? 'checked' : ''} aria-label="Pilih deck" />
+                ${thumbHtml}
+                <div class="deck-body">
+                  <div class="deck-title">${esc(deck.title)}</div>
+                  <div class="deck-meta">
+                    <span class="badge">${total} kata</span>
+                    <span class="badge ok">${pct}% dikuasai</span>
+                    ${deck.author ? `<span>${esc(deck.author)}</span>` : ''}
+                  </div>
+                  <div class="row">
+                    <button type="button" class="btn btn-sm btn-ghost" data-act="view-words" data-deck-id="${esc(deck.id)}">Daftar Kata</button>
+                    ${deck.videoId ? `<button type="button" class="btn btn-sm btn-ghost" data-act="watch-video" data-deck-id="${esc(deck.id)}">Tonton</button>` : ''}
+                    <button type="button" class="btn btn-sm btn-bad" data-act="delete-deck" data-deck-id="${esc(deck.id)}">Hapus</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      async function handleFetchTranscript() {
+        const url = $('ytUrl').value.trim();
+        if (!url) {
+          setYtStatus('err', 'Masukkan link YouTube terlebih dahulu.');
+          return;
+        }
+        const vid = extractVideoIdClient(url);
+        if (vid) showPlayer(vid, 0, false);
+
+        const btn = $('btnFetchTranscript');
+        btn.disabled = true;
+        btn.textContent = 'Mengambil...';
+        setYtStatus('info', 'Sedang mengambil judul & subtitle dari YouTube...');
+
+        try {
+          const res = await fetch(`/api/transcript?url=${encodeURIComponent(url)}`);
+          const data = await res.json();
+
+          if (data.videoId) {
+            currentVideoMeta = {
+              videoId: data.videoId,
+              url: `https://www.youtube.com/watch?v=${data.videoId}`,
+              title: data.title || '',
+              author: data.author || ''
+            };
+            showPlayer(data.videoId, 0, false);
+            if (data.title && !$('deckTitle').value.trim()) {
+              $('deckTitle').value = data.title;
+            }
+          }
+
+          if (data.ok && data.transcript) {
+            $('transcriptInput').value = data.transcript;
+            const label = data.isAuto ? 'auto-generated' : 'manual';
+            setYtStatus('ok', `Berhasil! ${data.segmentCount} baris subtitle (${data.trackLang}, ${label}) siap diproses.`);
+          } else {
+            setYtStatus('err', data.error || 'Subtitle tidak tersedia. Silakan tempel transkrip manual.');
+          }
+        } catch {
+          setYtStatus('err', 'Gagal menghubungi endpoint /api/transcript. Pastikan sudah di-deploy di Vercel.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Ambil Transkrip';
+        }
+      }
+
+      async function handleGenerateAI() {
+        const transcript = $('transcriptInput').value.trim();
+        if (transcript.length < 10) {
+          setYtStatus('err', 'Tempel transkrip bahasa Jepang dulu (atau tekan Ambil Transkrip).');
+          return;
+        }
+        const btn = $('btnGenerateAI');
+        btn.disabled = true;
+        btn.textContent = 'AI memproses...';
+        setYtStatus('info', 'Gemini sedang memecah transkrip menjadi kosakata JP → ID...');
+
+        try {
+          const urlInput = $('ytUrl').value.trim();
+          const videoId = currentVideoMeta.videoId || extractVideoIdClient(urlInput);
+          const titleInput = $('deckTitle').value.trim() || currentVideoMeta.title || (videoId ? `Video ${videoId}` : 'Deck YouTube');
+
+          const res = await fetch('/api/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              transcript,
+              title: titleInput,
+              maxCards: parseInt($('maxCards').value, 10) || 30,
+              level: $('targetLevel').value
+            })
+          });
+          const data = await res.json();
+          if (!res.ok || !data.ok) {
+            setYtStatus('err', data.error || 'Gagal membuat flashcard dari AI.');
+            return;
+          }
+
+          const newDeck = {
+            id: `deck_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            videoId: videoId || '',
+            url: videoId ? `https://www.youtube.com/watch?v=${videoId}` : urlInput,
+            title: titleInput || data.title || 'Deck Baru',
+            author: currentVideoMeta.author || '',
+            createdAt: Date.now(),
+            transcript: transcript.slice(0, 12000),
+            cards: data.cards.map((c) => normalizeCard({ ...c, meaning: c.id }))
+          };
+
+          state.decks.unshift(newDeck);
+          state.selectedDeckIds = [newDeck.id];
+          saveState();
+          renderDecks();
+          initFlashSession();
+          quizSession = null;
+          matchSession = null;
+
+          $('transcriptInput').value = '';
+          $('deckTitle').value = '';
+          setYtStatus('ok', `Berhasil membuat deck "${newDeck.title}" dengan ${newDeck.cards.length} kartu!`);
+          showToast(`+${newDeck.cards.length} kartu ditambahkan`);
+        } catch {
+          setYtStatus('err', 'Gagal menghubungi /api/generate. Cek koneksi atau konfigurasi Vercel.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Buat Flashcard dengan AI';
+        }
+      }
+
+      function handleImportManual() {
+        const raw = $('transcriptInput').value.trim();
+        if (!raw) {
+          setYtStatus('err', 'Isi kotak transkrip dengan baris format: kanji|hiragana|arti');
+          return;
+        }
+        const cards = [];
+        const lines = raw.split(/\r?\n/);
+        for (const line of lines) {
+          const clean = line.trim();
+          if (!clean || clean.startsWith('#')) continue;
+          const parts = clean.includes('|') ? clean.split('|') : clean.split('\t');
+          if (parts.length < 2) continue;
+          const jp = parts[0].trim();
+          const reading = parts.length >= 3 ? parts[1].trim() : jp;
+          const meaning = (parts.length >= 3 ? parts[2] : parts[1]).trim();
+          const exampleJp = (parts[3] || '').trim();
+          const exampleId = (parts[4] || '').trim();
+          if (!jp || !meaning) continue;
+          cards.push(normalizeCard({ jp, reading, romaji: '', meaning, pos: 'ungkapan', level: 'Manual', exampleJp, exampleReading: '', exampleId }));
+        }
+
+        if (cards.length === 0) {
+          setYtStatus('err', 'Format belum cocok. Gunakan satu kata per baris, contoh: 食べる|たべる|makan');
+          return;
+        }
+
+        const urlInput = $('ytUrl').value.trim();
+        const videoId = currentVideoMeta.videoId || extractVideoIdClient(urlInput);
+        const titleInput = $('deckTitle').value.trim() || currentVideoMeta.title || 'Deck Manual';
+
+        const newDeck = {
+          id: `deck_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          videoId: videoId || '',
+          url: videoId ? `https://www.youtube.com/watch?v=${videoId}` : urlInput,
+          title: titleInput,
+          author: currentVideoMeta.author || 'Manual',
+          createdAt: Date.now(),
+          transcript: '',
+          cards
+        };
+
+        state.decks.unshift(newDeck);
+        state.selectedDeckIds = [newDeck.id];
+        saveState();
+        renderDecks();
+        initFlashSession();
+        quizSession = null;
+        matchSession = null;
+        $('transcriptInput').value = '';
+        $('deckTitle').value = '';
+        setYtStatus('ok', `Berhasil import ${cards.length} kartu offline ke "${newDeck.title}".`);
+        showToast(`+${cards.length} kartu offline`);
+      }
+
+      // FLASHCARD
+      function initFlashSession() {
+        const pool = getSelectedPool();
+        const dir = state.settings.flashDir;
+        const now = Date.now();
+        let queue;
+
+        if (state.settings.prioritizeDue) {
+          const due = shuffle(pool.filter((p) => (getSrs(p.card, dir).due || 0) <= now));
+          const later = shuffle(pool.filter((p) => (getSrs(p.card, dir).due || 0) > now));
+          queue = [...due, ...later];
+        } else {
+          queue = shuffle(pool);
+        }
+
+        flashSession = { queue, index: 0, flipped: false, reviewed: 0 };
+      }
+
+      function renderFlash() {
+        const wrap = $('flashContainer');
+        if (flashSession.queue.length === 0) {
+          wrap.innerHTML = '<div class="panel empty-state">Pilih minimal satu deck di tab <strong>Video</strong> untuk mulai belajar Flashcard.</div>';
+          return;
+        }
+        if (flashSession.index >= flashSession.queue.length) {
+          wrap.innerHTML = `
+            <div class="panel summary-box">
+              <div style="font-size:34px;">🎉</div>
+              <div class="summary-score">${flashSession.reviewed}</div>
+              <p class="hint">Semua kartu di sesi ini selesai direview!</p>
+              <button type="button" class="btn btn-primary" data-act="flash-restart" style="margin-top:10px;">Mulai Sesi Baru</button>
+            </div>
+          `;
+          return;
+        }
+
+        const item = flashSession.queue[flashSession.index];
+        const card = item.card;
+        const dir = state.settings.flashDir;
+        const srs = getSrs(card, dir);
+        const showFuri = state.settings.showFurigana;
+        const showRom = state.settings.showRomaji;
+        const pct = Math.round(((flashSession.index) / flashSession.queue.length) * 100);
+        const isMastered = (srs.streak || 0) >= 3;
+
+        const frontHtml = dir === 'jp-id'
+          ? `
+              <div class="jp-main">${esc(card.jp)}</div>
+              ${showFuri && card.reading && card.reading !== card.jp ? `<div class="reading-text">${esc(card.reading)}</div>` : ''}
+              ${showRom && card.romaji ? `<div class="romaji-text">${esc(card.romaji)}</div>` : ''}
+              <p class="hint" style="margin-top:16px;">Ketuk kartu untuk melihat arti</p>
+            `
+          : `
+              <div class="meaning-main">${esc(card.meaning)}</div>
+              <span class="badge">${esc(card.pos)}</span>
+              <p class="hint" style="margin-top:16px;">Ketuk kartu untuk melihat bahasa Jepangnya</p>
+            `;
+
+        const backHtml = `
+          <div class="jp-main">${esc(card.jp)}</div>
+          ${card.reading && card.reading !== card.jp ? `<div class="reading-text">${esc(card.reading)}</div>` : ''}
+          ${card.romaji ? `<div class="romaji-text">${esc(card.romaji)}</div>` : ''}
+          <div class="meaning-main" style="font-size:22px; color:#fff;">${esc(card.meaning)}</div>
+          <div>
+            <span class="badge">${esc(card.pos)}</span>
+            <span class="badge">${esc(card.level)}</span>
+            <span class="badge ${isMastered ? 'ok' : ''}">${isMastered ? 'Dikuasai' : `Streak ${srs.streak || 0}/3`}</span>
+          </div>
+          ${
+            card.exampleJp
+              ? `<div class="example-box">
+                  <div class="ex-jp">${esc(card.exampleJp)}</div>
+                  ${card.exampleReading ? `<div class="ex-rd">${esc(card.exampleReading)}</div>` : ''}
+                  ${card.exampleId ? `<div class="ex-id">${esc(card.exampleId)}</div>` : ''}
+                  <div class="row" style="margin-top:8px;">
+                    <button type="button" class="btn btn-sm btn-ghost" data-act="speak-ex">🔊 Contoh</button>
+                    ${
+                      item.videoId && card.timestamp !== null
+                        ? `<button type="button" class="btn btn-sm btn-ghost" data-act="jump-ts" data-vid="${esc(item.videoId)}" data-ts="${card.timestamp}">▶ Video ${formatTime(card.timestamp)}</button>`
+                        : ''
+                    }
+                  </div>
+                </div>`
+              : ''
+          }
+        `;
+
+        wrap.innerHTML = `
+          <div class="row" style="justify-content:space-between; font-size:12px; color:var(--muted);">
+            <span>Kartu ${flashSession.index + 1} / ${flashSession.queue.length}</span>
+            <span>${esc(item.deckTitle.slice(0, 28))}</span>
+          </div>
+          <div class="progress-bar"><div style="width:${pct}%"></div></div>
+
+          <div class="flash-stage">
+            <div class="flashcard" id="flashcardBox">
+              <div class="flash-top">
+                <span class="badge">${dir === 'jp-id' ? 'JP → ID' : 'ID → JP'}</span>
+                <button type="button" class="btn btn-sm btn-ghost" data-act="speak-main" title="Putar audio">🔊</button>
+              </div>
+              ${flashSession.flipped ? backHtml : frontHtml}
+            </div>
+          </div>
+
+          ${
+            flashSession.flipped
+              ? `<div class="rate-grid">
+                  <button type="button" class="btn btn-bad" data-act="rate" data-q="0">Ulangi<small>segera</small></button>
+                  <button type="button" class="btn btn-warn" data-act="rate" data-q="1">Sulit<small>pendek</small></button>
+                  <button type="button" class="btn btn-ok" data-act="rate" data-q="2">Bagus<small>normal</small></button>
+                  <button type="button" class="btn btn-primary" data-act="rate" data-q="3">Mudah<small>lama</small></button>
+                </div>`
+              : `<button type="button" class="btn btn-primary" style="width:100%;" data-act="flip-card">Tampilkan Jawaban</button>`
+          }
+        `;
+      }
+
+      // QUIZ
+      function pickDistractors(targetItem, allPool, needed = 3) {
+        const candidates = allPool.filter(
+          (p) =>
+            p.card.id !== targetItem.card.id &&
+            p.card.jp !== targetItem.card.jp &&
+            p.card.meaning.toLowerCase() !== targetItem.card.meaning.toLowerCase()
+        );
+        const scored = candidates.map((p) => {
+          let score = Math.random() * 2;
+          if (p.card.pos && p.card.pos === targetItem.card.pos) score += 10;
+          const lenDiff = Math.abs(p.card.meaning.length - targetItem.card.meaning.length);
+          score += Math.max(0, 3 - lenDiff * 0.2);
+          return { item: p, score };
+        });
+        scored.sort((a, b) => b.score - a.score);
+        return scored.slice(0, needed).map((s) => s.item);
+      }
+
+      function renderQuizIdle() {
+        const count = getSelectedPool().length;
+        $('quizContainer').innerHTML = `
+          <div class="panel empty-state">
+            ${
+              count === 0
+                ? 'Pilih minimal satu deck di tab <strong>Video</strong> terlebih dahulu.'
+                : `Siap memulai kuis pilihan ganda dari <strong>${count}</strong> kata aktif. Tekan <strong>Mulai Kuis</strong>.`
+            }
+          </div>
+        `;
+      }
+
+      function startQuiz(customItems = null) {
+        const pool = customItems ? customItems.slice() : getSelectedPool();
+        if (pool.length === 0) {
+          showToast('Pilih minimal satu deck dulu.');
+          renderQuizIdle();
+          return;
+        }
+        const allPool = getAllPool();
+        const rawCount = state.settings.quizCount;
+        const limit = rawCount === 'all' ? pool.length : Math.min(pool.length, parseInt(rawCount, 10) || 15);
+        const selected = shuffle(pool).slice(0, limit);
+        const dir = state.settings.quizDir;
+
+        const questions = selected.map((item) => {
+          const distractors = pickDistractors(item, pool.length >= 4 ? pool : allPool, 3);
+          const options = shuffle([item, ...distractors]).map((o) => ({
+            cardId: o.card.id,
+            isCorrect: o.card.id === item.card.id,
+            jp: o.card.jp,
+            reading: o.card.reading,
+            romaji: o.card.romaji,
+            meaning: o.card.meaning
+          }));
+          return { item, options };
+        });
+
+        quizSession = {
+          dir,
+          questions,
+          index: 0,
+          score: 0,
+          answered: false,
+          pickedIdx: -1,
+          wrongItems: []
+        };
+        renderQuiz();
+      }
+
+      function renderQuiz() {
+        const wrap = $('quizContainer');
+        if (!quizSession) {
+          renderQuizIdle();
+          return;
+        }
+        if (quizSession.index >= quizSession.questions.length) {
+          const total = quizSession.questions.length;
+          const acc = Math.round((quizSession.score / total) * 100);
+          wrap.innerHTML = `
+            <div class="panel summary-box">
+              <div style="font-size:34px;">${acc >= 80 ? '🏆' : '💪'}</div>
+              <div class="summary-score">${quizSession.score} / ${total}</div>
+              <p class="hint">Akurasi ${acc}% (${quizSession.dir === 'jp-id' ? 'JP → ID' : 'ID → JP'})</p>
+              <div class="row" style="justify-content:center; margin-top:12px;">
+                ${
+                  quizSession.wrongItems.length > 0
+                    ? `<button type="button" class="btn btn-warn" data-act="quiz-retry-wrong">Ulangi yang Salah (${quizSession.wrongItems.length})</button>`
+                    : ''
+                }
+                <button type="button" class="btn btn-primary" data-act="quiz-restart">Main Lagi</button>
+              </div>
+            </div>
+          `;
+          return;
+        }
+
+        const q = quizSession.questions[quizSession.index];
+        const card = q.item.card;
+        const dir = quizSession.dir;
+        const srs = getSrs(card, dir);
+        const pct = Math.round((quizSession.index / quizSession.questions.length) * 100);
+        const showFuri = state.settings.showFurigana;
+        const showRom = state.settings.showRomaji;
+
+        const promptHtml = dir === 'jp-id'
+          ? `
+              <div class="jp-main" style="font-size:36px;">${esc(card.jp)}</div>
+              ${(showFuri || quizSession.answered) && card.reading && card.reading !== card.jp ? `<div class="reading-text">${esc(card.reading)}</div>` : ''}
+              ${(showRom || quizSession.answered) && card.romaji ? `<div class="romaji-text">${esc(card.romaji)}</div>` : ''}
+              <button type="button" class="btn btn-sm btn-ghost" data-act="quiz-speak" style="margin-top:6px;">🔊 Dengarkan</button>
+            `
+          : `
+              <div class="meaning-main">${esc(card.meaning)}</div>
+              <span class="badge">${esc(card.pos)}</span>
+            `;
+
+        const optsHtml = q.options
+          .map((opt, i) => {
+            let cls = 'quiz-opt';
+            if (quizSession.answered) {
+              if (opt.isCorrect) cls += ' correct';
+              else if (i === quizSession.pickedIdx) cls += ' wrong';
+            }
+            if (dir === 'jp-id') {
+              return `<button type="button" class="${cls}" data-act="quiz-pick" data-idx="${i}" ${quizSession.answered ? 'disabled' : ''}><span>${esc(opt.meaning)}</span></button>`;
+            }
+            return `
+              <button type="button" class="${cls}" data-act="quiz-pick" data-idx="${i}" ${quizSession.answered ? 'disabled' : ''}>
+                <span style="font-family:var(--font-jp); font-size:18px;">${esc(opt.jp)}</span>
+                ${(showFuri || quizSession.answered) && opt.reading && opt.reading !== opt.jp ? `<span class="sub">${esc(opt.reading)}</span>` : ''}
+              </button>
+            `;
+          })
+          .join('');
+
+        wrap.innerHTML = `
+          <div class="panel">
+            <div class="row" style="justify-content:space-between; font-size:12px; color:var(--muted);">
+              <span>Soal ${quizSession.index + 1} / ${quizSession.questions.length}</span>
+              <span>Skor: <strong style="color:var(--ok);">${quizSession.score}</strong> • Streak: ${srs.streak || 0}/3</span>
+            </div>
+            <div class="progress-bar"><div style="width:${pct}%"></div></div>
+            <div style="text-align:center; padding: 10px 4px;">${promptHtml}</div>
+            <div class="quiz-options">${optsHtml}</div>
+            ${
+              quizSession.answered
+                ? `<div class="status show ${q.options[quizSession.pickedIdx]?.isCorrect ? 'ok' : 'err'}" style="margin-top:12px;">
+                    <strong>${q.options[quizSession.pickedIdx]?.isCorrect ? 'Benar!' : 'Kurang tepat.'}</strong>
+                    ${esc(card.jp)} (${esc(card.reading)}) = ${esc(card.meaning)}
+                    ${card.exampleJp ? `<div style="margin-top:5px; font-family:var(--font-jp); color:var(--text);">${esc(card.exampleJp)}</div>` : ''}
+                  </div>
+                  <button type="button" class="btn btn-primary" data-act="quiz-next" style="width:100%; margin-top:10px;">
+                    ${quizSession.index + 1 < quizSession.questions.length ? 'Lanjut →' : 'Lihat Hasil'}
+                  </button>`
+                : ''
+            }
+          </div>
+        `;
+      }
+
+      // MATCHING
+      function stopMatchTimer() {
+        if (matchTimer) {
+          clearInterval(matchTimer);
+          matchTimer = null;
+        }
+      }
+
+      function renderMatchIdle() {
+        const count = getSelectedPool().length;
+        $('matchContainer').innerHTML = `
+          <div class="panel empty-state">
+            ${
+              count === 0
+                ? 'Pilih minimal satu deck di tab <strong>Video</strong> terlebih dahulu.'
+                : `Siap bermain matching dua arah dari <strong>${count}</strong> kata aktif. Tekan <strong>Mulai</strong>.`
+            }
+          </div>
+        `;
+      }
+
+      function setupMatchBoard() {
+        const start = matchSession.round * 5;
+        const slice = matchSession.items.slice(start, start + 5);
+        matchSession.leftTiles = shuffle(slice).map((it) => ({ cardId: it.card.id, item: it, matched: false }));
+        matchSession.rightTiles = shuffle(slice).map((it) => ({ cardId: it.card.id, item: it, matched: false }));
+        matchSession.selLeft = null;
+        matchSession.selRight = null;
+        matchSession.wrongLeft = null;
+        matchSession.wrongRight = null;
+        matchSession.roundMatched = 0;
+        matchSession.roundTotal = slice.length;
+      }
+
+      function startMatch() {
+        stopMatchTimer();
+        const pool = getSelectedPool();
+        if (pool.length === 0) {
+          showToast('Pilih minimal satu deck dulu.');
+          renderMatchIdle();
+          return;
+        }
+        const rawCount = state.settings.matchCount;
+        const limit = rawCount === 'all' ? pool.length : Math.min(pool.length, parseInt(rawCount, 10) || 10);
+        const items = shuffle(pool).slice(0, limit);
+
+        matchSession = {
+          dir: state.settings.matchDir,
+          items,
+          round: 0,
+          totalMatched: 0,
+          mistakes: 0,
+          missedIds: new Set(),
+          elapsedSec: 0,
+          finished: false,
+          busy: false,
+          leftTiles: [],
+          rightTiles: [],
+          selLeft: null,
+          selRight: null,
+          wrongLeft: null,
+          wrongRight: null,
+          roundMatched: 0,
+          roundTotal: 0
+        };
+        setupMatchBoard();
+        renderMatch();
+        matchTimer = setInterval(() => {
+          if (!matchSession || matchSession.finished) return;
+          matchSession.elapsedSec += 1;
+          const el = $('matchClock');
+          if (el) el.textContent = formatTime(matchSession.elapsedSec);
+        }, 1000);
+      }
+
+      function renderMatch() {
+        const wrap = $('matchContainer');
+        if (!matchSession) {
+          renderMatchIdle();
+          return;
+        }
+        if (matchSession.finished) {
+          stopMatchTimer();
+          const total = matchSession.items.length;
+          const acc = Math.round((total / Math.max(1, total + matchSession.mistakes)) * 100);
+          wrap.innerHTML = `
+            <div class="panel summary-box">
+              <div style="font-size:34px;">✨</div>
+              <div class="summary-score">${formatTime(matchSession.elapsedSec)}</div>
+              <p class="hint">${total} pasang selesai • ${matchSession.mistakes} salah • Akurasi ${acc}%</p>
+              <button type="button" class="btn btn-primary" data-act="match-restart" style="margin-top:10px;">Main Lagi</button>
+            </div>
+          `;
+          return;
+        }
+
+        const dir = matchSession.dir;
+        const leftIsJp = dir === 'jp-id';
+        const showFuri = state.settings.showFurigana;
+        const total = matchSession.items.length;
+        const pct = Math.round((matchSession.totalMatched / total) * 100);
+
+        const renderTile = (tile, side) => {
+          const isJp = (side === 'left' && leftIsJp) || (side === 'right' && !leftIsJp);
+          const isSel = side === 'left' ? matchSession.selLeft === tile.cardId : matchSession.selRight === tile.cardId;
+          const isWrong = side === 'left' ? matchSession.wrongLeft === tile.cardId : matchSession.wrongRight === tile.cardId;
+          const cls = `match-tile ${isJp ? 'jp' : ''} ${tile.matched ? 'matched' : ''} ${isSel ? 'selected' : ''} ${isWrong ? 'wrong' : ''}`;
+          const content = isJp
+            ? `<span>${esc(tile.item.card.jp)}</span>${showFuri && tile.item.card.reading && tile.item.card.reading !== tile.item.card.jp ? `<span class="sub">${esc(tile.item.card.reading)}</span>` : ''}`
+            : `<span>${esc(tile.item.card.meaning)}</span>`;
+          return `<button type="button" class="${cls}" data-act="match-tap" data-side="${side}" data-cid="${esc(tile.cardId)}">${content}</button>`;
+        };
+
+        wrap.innerHTML = `
+          <div class="panel">
+            <div class="row" style="justify-content:space-between; font-size:12px; color:var(--muted);">
+              <span>Pasangan: <strong style="color:var(--ok);">${matchSession.totalMatched} / ${total}</strong></span>
+              <span>Salah: <strong style="color:var(--bad);">${matchSession.mistakes}</strong> • ⏱ <strong id="matchClock">${formatTime(matchSession.elapsedSec)}</strong></span>
+            </div>
+            <div class="progress-bar"><div style="width:${pct}%"></div></div>
+            <div class="match-board">
+              <div class="match-col">${matchSession.leftTiles.map((t) => renderTile(t, 'left')).join('')}</div>
+              <div class="match-col">${matchSession.rightTiles.map((t) => renderTile(t, 'right')).join('')}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      function handleMatchTap(side, cardId) {
+        if (!matchSession || matchSession.busy || matchSession.finished) return;
+        const leftIsJp = matchSession.dir === 'jp-id';
+        const isJpSide = (side === 'left' && leftIsJp) || (side === 'right' && !leftIsJp);
+        if (isJpSide) {
+          const found = matchSession.items.find((it) => it.card.id === cardId);
+          if (found) speakJa(found.card.jp);
+        }
+
+        if (side === 'left') {
+          matchSession.selLeft = matchSession.selLeft === cardId ? null : cardId;
+        } else {
+          matchSession.selRight = matchSession.selRight === cardId ? null : cardId;
+        }
+
+        if (matchSession.selLeft && matchSession.selRight) {
+          const lId = matchSession.selLeft;
+          const rId = matchSession.selRight;
+
+          if (lId === rId) {
+            const lt = matchSession.leftTiles.find((t) => t.cardId === lId);
+            const rt = matchSession.rightTiles.find((t) => t.cardId === rId);
+            if (lt) lt.matched = true;
+            if (rt) rt.matched = true;
+            matchSession.selLeft = null;
+            matchSession.selRight = null;
+            matchSession.totalMatched += 1;
+            matchSession.roundMatched += 1;
+
+            const item = matchSession.items.find((it) => it.card.id === lId);
+            if (item) {
+              applySrs(item.card, matchSession.dir, matchSession.missedIds.has(lId) ? 0 : 2);
+            }
+
+            if (matchSession.roundMatched >= matchSession.roundTotal) {
+              if (matchSession.totalMatched >= matchSession.items.length) {
+                matchSession.finished = true;
+                stopMatchTimer();
+              } else {
+                matchSession.busy = true;
+                renderMatch();
+                setTimeout(() => {
+                  if (!matchSession) return;
+                  matchSession.round += 1;
+                  matchSession.busy = false;
+                  setupMatchBoard();
+                  renderMatch();
+                }, 320);
+                return;
+              }
+            }
+          } else {
+            matchSession.mistakes += 1;
+            matchSession.missedIds.add(lId);
+            matchSession.wrongLeft = lId;
+            matchSession.wrongRight = rId;
+            matchSession.selLeft = null;
+            matchSession.selRight = null;
+            matchSession.busy = true;
+            renderMatch();
+            setTimeout(() => {
+              if (!matchSession) return;
+              matchSession.wrongLeft = null;
+              matchSession.wrongRight = null;
+              matchSession.busy = false;
+              renderMatch();
+            }, 420);
+            return;
+          }
+        }
+        renderMatch();
+      }
+
+      // MODAL
+      function openWordsModal(deckId) {
+        modalDeckId = deckId;
+        $('modalSearch').value = '';
+        renderWordsModal();
+        $('wordsModal').classList.add('open');
+      }
+
+      function renderWordsModal() {
+        const deck = state.decks.find((d) => d.id === modalDeckId);
+        if (!deck) return;
+        $('modalTitle').textContent = `${deck.title} (${deck.cards.length} kata)`;
+        const q = $('modalSearch').value.trim().toLowerCase();
+        const filtered = q
+          ? deck.cards.filter(
+              (c) =>
+                c.jp.toLowerCase().includes(q) ||
+                c.reading.toLowerCase().includes(q) ||
+                c.romaji.toLowerCase().includes(q) ||
+                c.meaning.toLowerCase().includes(q)
+            )
+          : deck.cards;
+
+        if (filtered.length === 0) {
+          $('modalWordList').innerHTML = '<div class="empty-state">Tidak ada kata yang cocok.</div>';
+          return;
+        }
+
+        $('modalWordList').innerHTML = filtered
+          .map(
+            (c) => `
+              <div class="word-row">
+                <div style="flex:1; min-width:0;">
+                  <div class="w-jp">${esc(c.jp)} <span class="w-sub">${esc(c.reading !== c.jp ? c.reading : '')}</span></div>
+                  <div class="w-id">${esc(c.meaning)}</div>
+                  <div style="margin-top:4px;">
+                    <span class="badge">${esc(c.pos)}</span>
+                    <span class="badge">JP→ID ${c.srsJpId.streak || 0}/3</span>
+                    ${deck.videoId && c.timestamp !== null ? `<button type="button" class="btn btn-sm btn-ghost" data-act="modal-ts" data-vid="${esc(deck.videoId)}" data-ts="${c.timestamp}">▶ ${formatTime(c.timestamp)}</button>` : ''}
+                  </div>
+                </div>
+                <div class="row" style="flex-direction:column; gap:5px;">
+                  <button type="button" class="btn btn-sm btn-ghost" data-act="modal-speak" data-jp="${esc(c.jp)}">🔊</button>
+                  <button type="button" class="btn btn-sm btn-bad" data-act="modal-del" data-cid="${esc(c.id)}">✕</button>
+                </div>
+              </div>
+            `
+          )
+          .join('');
+      }
+
+      // SYNC CONTROLS
+      function syncControlsFromSettings() {
+        $('quizCount').value = state.settings.quizCount;
+        $('matchCount').value = state.settings.matchCount;
+        $('toggleFurigana').classList.toggle('active', !!state.settings.showFurigana);
+        $('toggleRomaji').classList.toggle('active', !!state.settings.showRomaji);
+        $('toggleDueOnly').classList.toggle('active', !!state.settings.prioritizeDue);
+
+        document.querySelectorAll('#flashDirSeg button').forEach((b) => b.classList.toggle('active', b.dataset.dir === state.settings.flashDir));
+        document.querySelectorAll('#quizDirSeg button').forEach((b) => b.classList.toggle('active', b.dataset.dir === state.settings.quizDir));
+        document.querySelectorAll('#matchDirSeg button').forEach((b) => b.classList.toggle('active', b.dataset.dir === state.settings.matchDir));
+      }
+
+      // EVENT LISTENERS
+      $('btnFetchTranscript').addEventListener('click', handleFetchTranscript);
+      $('btnGenerateAI').addEventListener('click', handleGenerateAI);
+      $('btnImportManual').addEventListener('click', handleImportManual);
+
+      $('btnSelectAllDecks').addEventListener('click', () => {
+        state.selectedDeckIds = state.decks.map((d) => d.id);
+        saveState();
+        renderDecks();
+        flashSession.queue = [];
+        quizSession = null;
+        matchSession = null;
+      });
+
+      $('btnClearDeckSel').addEventListener('click', () => {
+        state.selectedDeckIds = [];
+        saveState();
+        renderDecks();
+        flashSession.queue = [];
+        quizSession = null;
+        matchSession = null;
+      });
+
+      $('btnExportJson').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateStr = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `yomitube-backup-${dateStr}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('Backup JSON berhasil diunduh');
+      });
+
+      $('btnImportJsonTrigger').addEventListener('click', () => $('importJsonFile').click());
+      $('importJsonFile').addEventListener('change', (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const data = JSON.parse(String(reader.result || ''));
+            if (!data || !Array.isArray(data.decks)) {
+              showToast('File JSON tidak valid.');
+              return;
+            }
+            const existingIds = new Set(state.decks.map((d) => d.id));
+            let added = 0;
+            for (const d of data.decks) {
+              if (!d || !Array.isArray(d.cards) || existingIds.has(d.id)) continue;
+              state.decks.push({ ...d, cards: d.cards.map(normalizeCard) });
+              added++;
+            }
+            if (added > 0 && state.selectedDeckIds.length === 0) {
+              state.selectedDeckIds = [state.decks[0].id];
+            }
+            saveState();
+            renderDecks();
+            showToast(`Import selesai: +${added} deck baru`);
+          } catch {
+            showToast('Gagal membaca file JSON.');
+          }
+          e.target.value = '';
+        };
+        reader.readAsText(file);
+      });
+
+      $('deckList').addEventListener('change', (e) => {
+        const cb = e.target.closest('input[data-act="toggle-deck"]');
+        if (!cb) return;
+        const id = cb.dataset.deckId;
+        const set = new Set(state.selectedDeckIds);
+        if (cb.checked) set.add(id);
+        else set.delete(id);
+        state.selectedDeckIds = Array.from(set);
+        saveState();
+        renderDecks();
+        flashSession.queue = [];
+        quizSession = null;
+        matchSession = null;
+      });
+
+      $('deckList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const act = btn.dataset.act;
+        const deckId = btn.dataset.deckId;
+        const deck = state.decks.find((d) => d.id === deckId);
+        if (!deck) return;
+
+        if (act === 'view-words') {
+          openWordsModal(deckId);
+        } else if (act === 'watch-video') {
+          showPlayer(deck.videoId, 0, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (act === 'delete-deck') {
+          if (!confirm(`Hapus deck "${deck.title}"?`)) return;
+          state.decks = state.decks.filter((d) => d.id !== deckId);
+          state.selectedDeckIds = state.selectedDeckIds.filter((id) => id !== deckId);
+          saveState();
+          renderDecks();
+          flashSession.queue = [];
+          quizSession = null;
+          matchSession = null;
+          showToast('Deck dihapus');
+        }
+      });
+
+      document.querySelectorAll('nav.bottom-nav button').forEach((b) => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+
+      $('flashDirSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-dir]');
+        if (!b) return;
+        state.settings.flashDir = b.dataset.dir;
+        saveState();
+        syncControlsFromSettings();
+        initFlashSession();
+        renderFlash();
+      });
+
+      $('toggleFurigana').addEventListener('click', () => {
+        state.settings.showFurigana = !state.settings.showFurigana;
+        saveState();
+        syncControlsFromSettings();
+        if (currentTab === 'flash') renderFlash();
+        if (currentTab === 'quiz' && quizSession) renderQuiz();
+        if (currentTab === 'match' && matchSession) renderMatch();
+      });
+
+      $('toggleRomaji').addEventListener('click', () => {
+        state.settings.showRomaji = !state.settings.showRomaji;
+        saveState();
+        syncControlsFromSettings();
+        if (currentTab === 'flash') renderFlash();
+        if (currentTab === 'quiz' && quizSession) renderQuiz();
+      });
+
+      $('toggleDueOnly').addEventListener('click', () => {
+        state.settings.prioritizeDue = !state.settings.prioritizeDue;
+        saveState();
+        syncControlsFromSettings();
+        initFlashSession();
+        renderFlash();
+      });
+
+      $('btnFlashRestart').addEventListener('click', () => {
+        initFlashSession();
+        renderFlash();
+      });
+
+      $('flashContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (btn) {
+          e.stopPropagation();
+          const act = btn.dataset.act;
+          const item = flashSession.queue[flashSession.index];
+          if (act === 'speak-main' && item) {
+            speakJa(item.card.jp);
+          } else if (act === 'speak-ex' && item) {
+            speakJa(item.card.exampleJp);
+          } else if (act === 'jump-ts') {
+            showPlayer(btn.dataset.vid, parseInt(btn.dataset.ts, 10) || 0, true);
+            switchTab('decks');
+          } else if (act === 'flip-card') {
+            flashSession.flipped = true;
+            renderFlash();
+          } else if (act === 'rate' && item) {
+            const q = parseInt(btn.dataset.q, 10);
+            applySrs(item.card, state.settings.flashDir, q);
+            flashSession.reviewed += 1;
+            if (q === 0) {
+              const insertAt = Math.min(flashSession.queue.length, flashSession.index + 3);
+              flashSession.queue.splice(insertAt, 0, item);
+            }
+            flashSession.index += 1;
+            flashSession.flipped = false;
+            renderFlash();
+          } else if (act === 'flash-restart') {
+            initFlashSession();
+            renderFlash();
+          }
+          return;
+        }
+        if (e.target.closest('#flashcardBox')) {
+          flashSession.flipped = !flashSession.flipped;
+          renderFlash();
+        }
+      });
+
+      $('quizDirSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-dir]');
+        if (!b) return;
+        state.settings.quizDir = b.dataset.dir;
+        saveState();
+        syncControlsFromSettings();
+      });
+      $('quizCount').addEventListener('change', (e) => {
+        state.settings.quizCount = e.target.value;
+        saveState();
+      });
+      $('btnStartQuiz').addEventListener('click', () => startQuiz());
+
+      $('quizContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn || !quizSession) return;
+        const act = btn.dataset.act;
+        const q = quizSession.questions[quizSession.index];
+        if (act === 'quiz-speak' && q) {
+          speakJa(q.item.card.jp);
+        } else if (act === 'quiz-pick' && q && !quizSession.answered) {
+          const idx = parseInt(btn.dataset.idx, 10);
+          quizSession.answered = true;
+          quizSession.pickedIdx = idx;
+          const isOk = !!q.options[idx]?.isCorrect;
+          if (isOk) {
+            quizSession.score += 1;
+            applySrs(q.item.card, quizSession.dir, 2);
+          } else {
+            quizSession.wrongItems.push(q.item);
+            applySrs(q.item.card, quizSession.dir, 0);
+          }
+          if (quizSession.dir === 'jp-id' || isOk) speakJa(q.item.card.jp);
+          renderQuiz();
+        } else if (act === 'quiz-next') {
+          quizSession.index += 1;
+          quizSession.answered = false;
+          quizSession.pickedIdx = -1;
+          renderQuiz();
+        } else if (act === 'quiz-restart') {
+          startQuiz();
+        } else if (act === 'quiz-retry-wrong') {
+          startQuiz(quizSession.wrongItems);
+        }
+      });
+
+      $('matchDirSeg').addEventListener('click', (e) => {
+        const b = e.target.closest('button[data-dir]');
+        if (!b) return;
+        state.settings.matchDir = b.dataset.dir;
+        saveState();
+        syncControlsFromSettings();
+      });
+      $('matchCount').addEventListener('change', (e) => {
+        state.settings.matchCount = e.target.value;
+        saveState();
+      });
+      $('btnStartMatch').addEventListener('click', startMatch);
+
+      $('matchContainer').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        if (btn.dataset.act === 'match-tap') {
+          handleMatchTap(btn.dataset.side, btn.dataset.cid);
+        } else if (btn.dataset.act === 'match-restart') {
+          startMatch();
+        }
+      });
+
+      $('btnCloseModal').addEventListener('click', () => $('wordsModal').classList.remove('open'));
+      $('wordsModal').addEventListener('click', (e) => {
+        if (e.target === $('wordsModal')) $('wordsModal').classList.remove('open');
+      });
+      $('modalSearch').addEventListener('input', renderWordsModal);
+      $('modalWordList').addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        const act = btn.dataset.act;
+        if (act === 'modal-speak') {
+          speakJa(btn.dataset.jp);
+        } else if (act === 'modal-ts') {
+          $('wordsModal').classList.remove('open');
+          showPlayer(btn.dataset.vid, parseInt(btn.dataset.ts, 10) || 0, true);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else if (act === 'modal-del') {
+          const deck = state.decks.find((d) => d.id === modalDeckId);
+          if (!deck) return;
+          deck.cards = deck.cards.filter((c) => c.id !== btn.dataset.cid);
+          saveState();
+          renderDecks();
+          renderWordsModal();
+          flashSession.queue = [];
+        }
+      });
+
+      // INIT
+      syncControlsFromSettings();
+      updateHeaderStat();
+      renderDecks();
+      renderQuizIdle();
+      renderMatchIdle();
+    })();
+  </script>
+</body>
+</html>
