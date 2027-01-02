@@ -25,10 +25,145 @@ function parseTimestamp(value) {
   return null;
 }
 
-function stripJsonFence(text) {
-  const s = String(text || '').trim();
-  const fenced = s.match(/^```(?:json)?\s*([\s\S]*?)\s*```$/i);
-  return fenced ? fenced[1].trim() : s;
+function escapeControlCharsInStrings(input) {
+  let out = '';
+  let inStr = false;
+  let escaped = false;
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i];
+    if (inStr) {
+      if (escaped) {
+        out += ch;
+        escaped = false;
+      } else if (ch === '\\') {
+        out += ch;
+        escaped = true;
+      } else if (ch === '"') {
+        out += ch;
+        inStr = false;
+      } else if (ch === '\n') {
+        out += '\\n';
+      } else if (ch === '\r') {
+        out += '\\r';
+      } else if (ch === '\t') {
+        out += '\\t';
+      } else {
+        out += ch;
+      }
+    } else {
+      out += ch;
+      if (ch === '"') inStr = true;
+    }
+  }
+  return out;
+}
+
+function tryParseJson(candidate) {
+  const s = String(candidate || '').trim();
+  if (!s) return null;
+  try {
+    return JSON.parse(s);
+  } catch {
+    // coba versi yang sudah dibersihkan
+  }
+  try {
+    const cleaned = escapeControlCharsInStrings(s).replace(/,\s*([}\]])/g, '$1');
+    return JSON.parse(cleaned);
+  } catch {
+    return null;
+  }
+}
+
+function parseAiJson(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return null;
+
+  let parsed = tryParseJson(s);
+  if (parsed) return parsed;
+
+  const fenced = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fenced) {
+    parsed = tryParseJson(fenced[1]);
+    if (parsed) return parsed;
+  }
+
+  const firstBrace = s.indexOf('{');
+  const lastBrace = s.lastIndexOf('}');
+  if (firstBrace !== -1 && lastBrace > firstBrace) {
+    parsed = tryParseJson(s.slice(firstBrace, lastBrace + 1));
+    if (parsed) return parsed;
+  }
+
+  const firstBracket = s.indexOf('[');
+  const lastBracket = s.lastIndexOf(']');
+  if (firstBracket !== -1 && lastBracket > firstBracket) {
+    parsed = tryParseJson(s.slice(firstBracket, lastBracket + 1));
+    if (parsed) return parsed;
+  }
+
+  return null;
+}
+
+function salvageCardsFromPartialJson(raw) {
+  const s = escapeControlCharsInStrings(String(raw || ''));
+  const cardsKeyIdx = s.search(/"cards"\s*:\s*\[/);
+  const arrStart = cardsKeyIdx !== -1 ? s.indexOf('[', cardsKeyIdx) : s.indexOf('[');
+  if (arrStart === -1) return [];
+
+  const results = [];
+  let inStr = false;
+  let escaped = false;
+  let objStart = -1;
+  let depth = 0;
+
+  for (let i = arrStart + 1; i < s.length; i++) {
+    const ch = s[i];
+    if (inStr) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === '\\') {
+        escaped = true;
+      } else if (ch === '"') {
+        inStr = false;
+      }
+      continue;
+    }
+
+    if (ch === '"') {
+      inStr = true;
+    } else if (ch === '{') {
+      if (depth === 0) objStart = i;
+      depth++;
+    } else if (ch === '}') {
+      if (depth > 0) {
+        depth--;
+        if (depth === 0 && objStart !== -1) {
+          const rawChunk = s.slice(objStart, i + 1);
+          try {
+            const obj = JSON.parse(rawChunk);
+            if (obj && typeof obj === 'object') results.push(obj);
+          } catch {
+            try {
+              const obj = JSON.parse(rawChunk.replace(/,\s*([}\]])/g, '$1'));
+              if (obj && typeof obj === 'object') results.push(obj);
+            } catch {
+              // lewati satu objek kartu yang rusak
+            }
+          }
+          objStart = -1;
+        }
+      }
+    } else if (ch === ']' && depth === 0) {
+      break;
+    }
+  }
+
+  return results;
+}
+
+function extractTitleFromRaw(raw) {
+  const match = String(raw || '').match(/"title"\s*:\s*"([^"]*)"/);
+  return match ? match[1].trim() : '';
 }
 
 export default async function handler(req, res) {
@@ -70,54 +205,34 @@ export default async function handler(req, res) {
 
   const model = (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim();
 
-  const prompt = `Kamu adalah guru bahasa Jepang untuk pelajar Indonesia.
-Tugas: ekstrak maksimal ${maxCards} kosakata atau frasa berguna dari transkrip video YouTube berikut (judul: "${title || '-'}").
+  const prompt = `Kamu guru bahasa Jepang untuk pelajar Indonesia.
+Ekstrak maksimal ${maxCards} kosakata/frasa berguna dari transkrip video YouTube berikut (judul: "${title || '-'}").
 Target level: ${level}.
 
 Aturan:
-1. Prioritaskan kosakata/ungkapan penting yang benar-benar muncul dalam transkrip.
-2. Field "jp" wajib berupa bentuk kamus/dasar (tanpa な di akhir untuk kata sifat-na, misal 食べる, 帰る, 勉強する, 暑い, 便利).
-3. Field "surface": jika di transkrip kata tersebut muncul dalam bentuk perubahan/konjugasi (misal 食べちゃった, 飲めない, 寒かった, 帰りました, 便利だった), tulis bentuk persisnya dari transkrip. Jika sama persis dengan "jp", isi "".
-4. Field "surfaceNote": penjelasan sangat singkat bentuk "surface" dalam bahasa Indonesia (misal "bentuk kasual lampau dari てしまう", "bentuk potensial negatif", "bentuk sopan lampau"). Jika "surface" kosong, isi "".
-5. Field "reading" wajib hiragana atau katakana murni dari bentuk "jp" (tanpa kanji, tanpa spasi, tanpa tanda baca).
-6. Field "id" adalah arti bahasa Indonesia yang ringkas, natural, dan akurat.
-7. Field "pos" gunakan salah satu: "kata benda", "kata kerja", "kata sifat-i", "kata sifat-na", "keterangan", "ungkapan", "partikel".
-8. Field "group" WAJIB diisi salah satu nilai persis ini agar tabel perubahan/konjugasi dihitung akurat:
-   - "godan": kata kerja grup 1 / 五段 (mis. 飲む, 買う, 帰る, 知る, 走る, 入る, 切る, 話す, 待つ, 泳ぐ, 書く, 死ぬ, 遊ぶ)
-   - "ichidan": kata kerja grup 2 / 一段 (mis. 食べる, 見る, 起きる, 寝る, 疲れる, 教える, 開ける, 借りる)
-   - "suru": kata kerja する dan gabungan 〜する (mis. する, 勉強する, 確認する, 予約する)
-   - "kuru": kata kerja 来る/くる dan gabungan 〜て来る/〜てくる (mis. 来る, 持ってくる) — BUKAN kata godan berakhiran くる seperti 作る/送る
-   - "iku": 行く/いく dan gabungan 〜て行く/〜ていく (karena bentuk て-nya 行って)
-   - "aru": khusus ある / 有る / 在る (karena negatifnya ない)
+1. Prioritaskan kata/ungkapan penting yang benar-benar muncul di transkrip.
+2. "jp": bentuk kamus/dasar (tanpa な di akhir untuk sifat-na, mis. 食べる, 帰る, 勉強する, 暑い, 便利).
+3. "surface": bentuk persis di transkrip jika terkonjugasi (mis. 食べちゃった, 飲めない). Jika sama dengan "jp", isi "".
+4. "surfaceNote": penjelasan sangat singkat bentuk "surface" dalam bahasa Indonesia (maks 8 kata). Jika "surface" kosong, isi "".
+5. "reading": hiragana/katakana murni dari "jp" (tanpa kanji/spasi).
+6. "id": arti bahasa Indonesia ringkas dan akurat.
+7. "pos": salah satu dari "kata benda", "kata kerja", "kata sifat-i", "kata sifat-na", "keterangan", "ungkapan", "partikel".
+8. "group": wajib salah satu nilai persis: "godan", "ichidan", "suru", "kuru", "iku", "aru", "keigo-aru", "i-adj", "i-adj-ii", "na-adj", "none".
+   - "godan": G1 (飲む, 買う, 帰る, 知る, 走る, 入る, 切る, 作る, 話す, 待つ, 書く, 泳ぐ, 遊ぶ)
+   - "ichidan": G2 (食べる, 見る, 起きる, 寝る, 疲れる, 教える)
+   - "suru": する / 〜する
+   - "kuru": 来る / 〜て来る (bukan 作る/送る)
+   - "iku": 行く / 〜て行く
+   - "aru": khusus ある
    - "keigo-aru": いらっしゃる, おっしゃる, くださる, なさる, ござる
-   - "i-adj": kata sifat-i biasa (mis. 暑い, 美味しい, 高い, 可愛い)
-   - "i-adj-ii": khusus いい dan gabungan 〜いい yang berubah jadi よ- (mis. いい, かっこいい, 頭がいい) — BUKAN 可愛い
-   - "na-adj": kata sifat-na (mis. 便利, 大丈夫, 静か, 綺麗, 嫌い, 有名)
+   - "i-adj": sifat-い biasa (termasuk 可愛い)
+   - "i-adj-ii": khusus いい / 〜いい (jadi よ-)
+   - "na-adj": sifat-な
    - "none": kata benda, keterangan, partikel, ungkapan
-9. Hindari kata duplikat dan partikel tunggal dasar kecuali membentuk ungkapan penting.
-10. "exampleJp" utamakan kalimat asli singkat dari transkrip, disertai "exampleReading" (hiragana/katakana) dan "exampleId" (terjemahan Indonesia).
-11. Jika baris transkrip memiliki penanda waktu [mm:ss], isi "timestamp" dalam detik (integer). Jika tidak ada, isi null.
-12. Balas HANYA JSON valid dengan struktur:
-{
-  "title": "judul singkat opsional",
-  "cards": [
-    {
-      "jp": "食べる",
-      "reading": "たべる",
-      "romaji": "taberu",
-      "id": "makan",
-      "pos": "kata kerja",
-      "group": "ichidan",
-      "surface": "食べちゃった",
-      "surfaceNote": "bentuk kasual lampau dari てしまう (sudah terlanjur makan)",
-      "level": "N5",
-      "exampleJp": "全部食べちゃった。",
-      "exampleReading": "ぜんぶ たべちゃった。",
-      "exampleId": "Sudah terlanjur kumakan semua.",
-      "timestamp": 12
-    }
-  ]
-}
+9. Hindari duplikat. Buat "exampleJp" sangat singkat (1 kalimat pendek dari transkrip), sertakan "exampleReading" dan "exampleId". Jangan memakai tanda kutip ganda (") di dalam isi teks.
+10. "timestamp": integer detik dari penanda [mm:ss] bila ada, selain itu null.
+11. Balas HANYA JSON valid yang ringkas (minified satu baris, tanpa markdown):
+{"title":"judul singkat","cards":[{"jp":"食べる","reading":"たべる","romaji":"taberu","id":"makan","pos":"kata kerja","group":"ichidan","surface":"食べちゃった","surfaceNote":"kasual lampau てしまう","level":"N5","exampleJp":"全部食べちゃった。","exampleReading":"ぜんぶ たべちゃった。","exampleId":"Sudah terlanjur kumakan semua.","timestamp":12}]}
 
 TRANSKRIP:
 ${trimmedTranscript}`;
@@ -153,7 +268,9 @@ ${trimmedTranscript}`;
       });
     }
 
-    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const candidate = data?.candidates?.[0];
+    const finishReason = candidate?.finishReason || '';
+    const parts = candidate?.content?.parts || [];
     const text = parts
       .filter((p) => typeof p?.text === 'string' && !p.thought)
       .map((p) => p.text)
@@ -163,21 +280,31 @@ ${trimmedTranscript}`;
     if (!text) {
       return res.status(502).json({
         ok: false,
-        error: 'Gemini tidak mengembalikan teks JSON. Coba kurangi panjang transkrip atau ulangi.'
+        error: `Gemini tidak mengembalikan teks JSON (${finishReason || 'KOSONG'}). Coba kurangi Maks. Kosakata atau panjang transkrip.`
       });
     }
 
-    let parsed;
-    try {
-      parsed = JSON.parse(stripJsonFence(text));
-    } catch {
+    const parsed = parseAiJson(text);
+    let rawCards = [];
+    let salvaged = false;
+
+    if (parsed) {
+      rawCards = Array.isArray(parsed?.cards) ? parsed.cards : Array.isArray(parsed) ? parsed : [];
+    } else {
+      rawCards = salvageCardsFromPartialJson(text);
+      if (rawCards.length > 0) {
+        salvaged = true;
+      }
+    }
+
+    if (rawCards.length === 0) {
+      const snippet = text.replace(/\s+/g, ' ').slice(0, 220);
       return res.status(502).json({
         ok: false,
-        error: 'Format JSON dari AI tidak terbaca. Silakan coba klik buat flashcard lagi.'
+        error: `Format JSON dari AI tidak terbaca (${finishReason || 'NO_REASON'}). Cuplikan: ${snippet}`
       });
     }
 
-    const rawCards = Array.isArray(parsed?.cards) ? parsed.cards : Array.isArray(parsed) ? parsed : [];
     const seen = new Set();
     const cards = [];
 
@@ -222,8 +349,9 @@ ${trimmedTranscript}`;
 
     return res.status(200).json({
       ok: true,
-      title: String(parsed?.title || title || '').trim(),
+      title: String(parsed?.title || extractTitleFromRaw(text) || title || '').trim(),
       model,
+      truncated: salvaged || finishReason === 'MAX_TOKENS',
       cards
     });
   } catch (err) {
