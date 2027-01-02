@@ -53,11 +53,7 @@
       margin-bottom: 14px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
 
     .logo {
       width: 38px;
@@ -73,17 +69,8 @@
       box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
     }
 
-    .brand h1 {
-      margin: 0;
-      font-size: 18px;
-      letter-spacing: -0.02em;
-    }
-
-    .brand small {
-      display: block;
-      color: var(--muted);
-      font-size: 12px;
-    }
+    .brand h1 { margin: 0; font-size: 18px; letter-spacing: -0.02em; }
+    .brand small { display: block; color: var(--muted); font-size: 12px; }
 
     .chip-stat {
       background: var(--bg-elev);
@@ -94,7 +81,6 @@
       color: var(--muted);
       white-space: nowrap;
     }
-
     .chip-stat strong { color: var(--accent-2); }
 
     .view { display: none; }
@@ -147,9 +133,7 @@
       transition: border-color .15s;
     }
 
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--accent-2);
-    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent-2); }
 
     textarea {
       min-height: 118px;
@@ -158,13 +142,7 @@
       font-size: 14px;
     }
 
-    .row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .row > .grow { flex: 1 1 180px; }
 
     .grid-2 {
@@ -193,50 +171,14 @@
 
     .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #7c3aed, #9333ea); border-color: transparent; color: #fff; }
+    .btn-ok { background: var(--ok-bg); border-color: rgba(45, 212, 191, 0.4); color: var(--ok); }
+    .btn-bad { background: var(--bad-bg); border-color: rgba(251, 113, 133, 0.4); color: var(--bad); }
+    .btn-warn { background: var(--warn-bg); border-color: rgba(251, 191, 36, 0.4); color: var(--warn); }
+    .btn-ghost { background: transparent; border-color: var(--border); color: var(--muted); }
+    .btn-sm { min-height: 36px; padding: 7px 11px; font-size: 12px; border-radius: 8px; }
 
-    .btn-primary {
-      background: linear-gradient(135deg, #7c3aed, #9333ea);
-      border-color: transparent;
-      color: #fff;
-    }
-
-    .btn-ok {
-      background: var(--ok-bg);
-      border-color: rgba(45, 212, 191, 0.4);
-      color: var(--ok);
-    }
-
-    .btn-bad {
-      background: var(--bad-bg);
-      border-color: rgba(251, 113, 133, 0.4);
-      color: var(--bad);
-    }
-
-    .btn-warn {
-      background: var(--warn-bg);
-      border-color: rgba(251, 191, 36, 0.4);
-      color: var(--warn);
-    }
-
-    .btn-ghost {
-      background: transparent;
-      border-color: var(--border);
-      color: var(--muted);
-    }
-
-    .btn-sm {
-      min-height: 36px;
-      padding: 7px 11px;
-      font-size: 12px;
-      border-radius: 8px;
-    }
-
-    .hint {
-      font-size: 12px;
-      color: var(--muted);
-      line-height: 1.5;
-      margin: 6px 0 0;
-    }
+    .hint { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 6px 0 0; }
 
     .status {
       margin-top: 10px;
@@ -246,7 +188,6 @@
       line-height: 1.45;
       display: none;
     }
-
     .status.show { display: block; }
     .status.info { background: rgba(139, 92, 246, 0.16); border: 1px solid rgba(167, 139, 250, 0.4); color: #e9ddff; }
     .status.ok { background: var(--ok-bg); border: 1px solid rgba(45, 212, 191, 0.4); color: var(--ok); }
@@ -261,7 +202,6 @@
       aspect-ratio: 16 / 9;
       display: none;
     }
-
     .player-wrap.show { display: block; }
     .player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
 
@@ -276,54 +216,13 @@
       margin-bottom: 9px;
       transition: border-color .15s;
     }
-
-    .deck-item.selected {
-      border-color: var(--accent-2);
-      background: rgba(139, 92, 246, 0.14);
-    }
-
-    .deck-check {
-      width: 20px;
-      height: 20px;
-      margin-top: 2px;
-      accent-color: var(--accent);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-
-    .deck-thumb {
-      width: 78px;
-      height: 44px;
-      border-radius: 7px;
-      object-fit: cover;
-      background: var(--bg);
-      flex-shrink: 0;
-      border: 1px solid var(--border);
-    }
-
-    .deck-thumb.placeholder {
-      display: grid;
-      place-items: center;
-      font-family: var(--font-jp);
-      font-weight: 700;
-      color: var(--accent-2);
-      font-size: 16px;
-    }
-
+    .deck-item.selected { border-color: var(--accent-2); background: rgba(139, 92, 246, 0.14); }
+    .deck-check { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; cursor: pointer; }
+    .deck-thumb { width: 78px; height: 44px; border-radius: 7px; object-fit: cover; background: var(--bg); flex-shrink: 0; border: 1px solid var(--border); }
+    .deck-thumb.placeholder { display: grid; place-items: center; font-family: var(--font-jp); font-weight: 700; color: var(--accent-2); font-size: 16px; }
     .deck-body { flex: 1; min-width: 0; }
-
-    .deck-title {
-      font-weight: 700;
-      font-size: 14px;
-      line-height: 1.35;
-      word-break: break-word;
-    }
-
-    .deck-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 4px 0 8px;
-    }
+    .deck-title { font-weight: 700; font-size: 14px; line-height: 1.35; word-break: break-word; }
+    .deck-meta { font-size: 12px; color: var(--muted); margin: 4px 0 8px; }
 
     .badge {
       display: inline-block;
@@ -335,9 +234,10 @@
       color: var(--accent-2);
       border: 1px solid var(--border);
       margin-right: 4px;
+      margin-bottom: 2px;
     }
-
     .badge.ok { background: var(--ok-bg); color: var(--ok); border-color: rgba(45, 212, 191, 0.35); }
+    .badge.grp { background: rgba(251, 191, 36, 0.14); color: var(--warn); border-color: rgba(251, 191, 36, 0.35); }
 
     .seg {
       display: inline-flex;
@@ -347,7 +247,6 @@
       padding: 3px;
       gap: 3px;
     }
-
     .seg button {
       background: transparent;
       border: 0;
@@ -359,11 +258,7 @@
       cursor: pointer;
       min-height: 34px;
     }
-
-    .seg button.active {
-      background: var(--accent);
-      color: #fff;
-    }
+    .seg button.active { background: var(--accent); color: #fff; }
 
     .toggle-pill {
       display: inline-flex;
@@ -379,24 +274,16 @@
       cursor: pointer;
       min-height: 34px;
     }
+    .toggle-pill.active { border-color: var(--accent-2); color: var(--text); background: rgba(139, 92, 246, 0.2); }
 
-    .toggle-pill.active {
-      border-color: var(--accent-2);
-      color: var(--text);
-      background: rgba(139, 92, 246, 0.2);
-    }
-
-    .flash-stage {
-      perspective: 1000px;
-      margin: 12px 0;
-    }
+    .flash-stage { perspective: 1000px; margin: 12px 0; }
 
     .flashcard {
       background: linear-gradient(160deg, #241c44, #17122e);
       border: 1px solid #433575;
       border-radius: 18px;
       min-height: 290px;
-      padding: 22px 18px;
+      padding: 44px 16px 20px;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -418,37 +305,28 @@
       align-items: center;
     }
 
-    .jp-main {
-      font-family: var(--font-jp);
-      font-size: clamp(32px, 8vw, 48px);
-      font-weight: 700;
-      line-height: 1.25;
-      margin: 6px 0;
-    }
+    .jp-main { font-family: var(--font-jp); font-size: clamp(32px, 8vw, 48px); font-weight: 700; line-height: 1.25; margin: 4px 0; }
+    .reading-text { font-family: var(--font-jp); font-size: 18px; color: var(--accent-2); margin-bottom: 2px; }
+    .romaji-text { font-size: 14px; color: var(--muted); margin-bottom: 6px; }
+    .meaning-main { font-size: clamp(22px, 5vw, 30px); font-weight: 700; line-height: 1.3; margin: 8px 0; }
 
-    .reading-text {
-      font-family: var(--font-jp);
-      font-size: 18px;
-      color: var(--accent-2);
-      margin-bottom: 2px;
+    .surface-box {
+      width: 100%;
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: rgba(139, 92, 246, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.42);
+      text-align: left;
+      font-size: 12px;
+      line-height: 1.45;
     }
-
-    .romaji-text {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .meaning-main {
-      font-size: clamp(22px, 5vw, 30px);
-      font-weight: 700;
-      line-height: 1.3;
-      margin: 8px 0;
-    }
+    .surface-box .sf-jp { font-family: var(--font-jp); font-size: 15px; font-weight: 700; color: #fff; }
+    .surface-box .sf-note { color: var(--muted); margin-top: 2px; }
 
     .example-box {
       width: 100%;
-      margin-top: 14px;
+      margin-top: 11px;
       padding: 11px 12px;
       border-radius: 11px;
       background: rgba(13, 11, 24, 0.65);
@@ -457,10 +335,87 @@
       font-size: 13px;
       line-height: 1.5;
     }
-
     .example-box .ex-jp { font-family: var(--font-jp); font-size: 15px; font-weight: 600; }
     .example-box .ex-rd { font-family: var(--font-jp); color: var(--accent-2); font-size: 12px; }
     .example-box .ex-id { color: var(--muted); margin-top: 3px; }
+
+    /* TABEL PERUBAHAN / KONJUGASI */
+    .conj-box {
+      width: 100%;
+      margin-top: 11px;
+      padding: 11px;
+      border-radius: 11px;
+      background: rgba(13, 11, 24, 0.72);
+      border: 1px solid var(--border);
+      text-align: left;
+    }
+    .conj-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+    .conj-head small { color: var(--muted); font-weight: 500; font-size: 11px; }
+    .conj-subhead {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 8px 0 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .conj-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .conj-item {
+      appearance: none;
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid rgba(67, 53, 117, 0.85);
+      border-radius: 9px;
+      padding: 7px 9px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-height: 44px;
+      transition: border-color .12s, background .12s;
+    }
+    .conj-item:active { background: rgba(139, 92, 246, 0.25); border-color: var(--accent-2); }
+    .conj-lbl { font-size: 10px; color: var(--muted); font-weight: 600; line-height: 1.25; }
+    .conj-jp { font-family: var(--font-jp); font-size: 14px; font-weight: 700; color: #fff; line-height: 1.3; word-break: break-word; }
+    .conj-rd { font-family: var(--font-jp); font-size: 11px; color: var(--accent-2); line-height: 1.2; word-break: break-word; }
+
+    .conj-details {
+      margin-top: 8px;
+    }
+    .conj-details > summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-2);
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      user-select: none;
+    }
+    .conj-details > summary::-webkit-details-marker { display: none; }
+    .conj-details[open] > summary { margin-bottom: 7px; }
+    .conj-details > summary::after { content: '▾'; font-size: 12px; }
+    .conj-details[open] > summary::after { content: '▴'; }
 
     .rate-grid {
       display: grid;
@@ -468,39 +423,13 @@
       gap: 7px;
       margin-top: 10px;
     }
-
-    .rate-grid .btn {
-      flex-direction: column;
-      gap: 2px;
-      padding: 9px 4px;
-      font-size: 13px;
-      line-height: 1.2;
-    }
-
+    .rate-grid .btn { flex-direction: column; gap: 2px; padding: 9px 4px; font-size: 13px; line-height: 1.2; }
     .rate-grid .btn small { font-size: 10px; opacity: 0.85; font-weight: 500; }
 
-    .progress-bar {
-      height: 7px;
-      border-radius: 999px;
-      background: var(--bg);
-      overflow: hidden;
-      margin: 8px 0 12px;
-    }
+    .progress-bar { height: 7px; border-radius: 999px; background: var(--bg); overflow: hidden; margin: 8px 0 12px; }
+    .progress-bar > div { height: 100%; background: linear-gradient(90deg, var(--accent), var(--ok)); width: 0%; transition: width .22s ease; }
 
-    .progress-bar > div {
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--ok));
-      width: 0%;
-      transition: width .22s ease;
-    }
-
-    .quiz-options {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 9px;
-      margin-top: 14px;
-    }
-
+    .quiz-options { display: grid; grid-template-columns: 1fr; gap: 9px; margin-top: 14px; }
     .quiz-opt {
       width: 100%;
       text-align: left;
@@ -519,20 +448,12 @@
       align-items: flex-start;
       gap: 2px;
     }
-
     .quiz-opt .sub { font-size: 12px; color: var(--muted); font-weight: 500; font-family: var(--font-jp); }
     .quiz-opt.correct { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
     .quiz-opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
 
-    .match-board {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
-      margin-top: 12px;
-    }
-
+    .match-board { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-top: 12px; }
     .match-col { display: flex; flex-direction: column; gap: 9px; }
-
     .match-tile {
       min-height: 68px;
       padding: 10px 9px;
@@ -552,7 +473,6 @@
       transition: transform .1s, border-color .15s, background .15s, opacity .2s;
       word-break: break-word;
     }
-
     .match-tile.jp { font-family: var(--font-jp); font-size: 18px; }
     .match-tile .sub { font-size: 11px; color: var(--accent-2); font-weight: 500; margin-top: 2px; }
     .match-tile.selected { border-color: var(--accent-2); background: rgba(139, 92, 246, 0.28); transform: scale(1.02); }
@@ -565,25 +485,9 @@
       75% { transform: translateX(5px); }
     }
 
-    .summary-box {
-      text-align: center;
-      padding: 18px 10px;
-    }
-
-    .summary-score {
-      font-size: 40px;
-      font-weight: 800;
-      color: var(--accent-2);
-      margin: 4px 0;
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 14px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.5;
-    }
+    .summary-box { text-align: center; padding: 18px 10px; }
+    .summary-score { font-size: 40px; font-weight: 800; color: var(--accent-2); margin: 4px 0; }
+    .empty-state { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
 
     nav.bottom-nav {
       position: fixed;
@@ -598,7 +502,6 @@
       padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
       z-index: 40;
     }
-
     nav.bottom-nav button {
       background: transparent;
       border: 0;
@@ -613,7 +516,6 @@
       border-radius: 10px;
       cursor: pointer;
     }
-
     nav.bottom-nav button .ico { font-size: 18px; line-height: 1; }
     nav.bottom-nav button.active { color: #fff; background: rgba(139, 92, 246, 0.22); }
 
@@ -627,7 +529,6 @@
       z-index: 60;
       padding: 12px;
     }
-
     .modal-backdrop.open { display: flex; }
 
     .modal {
@@ -641,7 +542,6 @@
       flex-direction: column;
       overflow: hidden;
     }
-
     .modal-head {
       padding: 13px 15px;
       border-bottom: 1px solid var(--border);
@@ -650,22 +550,14 @@
       justify-content: space-between;
       gap: 8px;
     }
-
-    .modal-body {
-      padding: 12px 15px;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-    }
+    .modal-body { padding: 12px 15px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
 
     .word-row {
-      display: flex;
-      gap: 10px;
-      align-items: flex-start;
-      padding: 10px 0;
+      padding: 11px 0;
       border-bottom: 1px solid rgba(53, 44, 92, 0.6);
     }
-
     .word-row:last-child { border-bottom: 0; }
+    .word-row-top { display: flex; gap: 10px; align-items: flex-start; }
     .word-row .w-jp { font-family: var(--font-jp); font-size: 17px; font-weight: 700; }
     .word-row .w-sub { font-size: 12px; color: var(--accent-2); font-family: var(--font-jp); }
     .word-row .w-id { font-size: 13px; color: var(--text); margin-top: 2px; }
@@ -688,7 +580,6 @@
       text-align: center;
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
     }
-
     .toast.show { display: block; }
   </style>
 </head>
@@ -699,7 +590,7 @@
         <div class="logo">読</div>
         <div>
           <h1>YomiTube</h1>
-          <small>Flashcard JP↔ID dari YouTube</small>
+          <small>Flashcard JP↔ID + Perubahan (活用)</small>
         </div>
       </div>
       <div class="chip-stat" id="globalStat"><strong>0</strong> kata aktif</div>
@@ -713,7 +604,7 @@
           <span class="badge">Auto + Manual</span>
         </div>
 
-        <label class="field-label" for="ytUrl">Link YouTube (bisa video biasa, Shorts, atau link youtu.be)</label>
+        <label class="field-label" for="ytUrl">Link YouTube (video biasa, Shorts, atau youtu.be)</label>
         <div class="row">
           <input class="grow" type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=..." />
           <button class="btn btn-primary" id="btnFetchTranscript" type="button">Ambil Transkrip</button>
@@ -736,7 +627,7 @@
         <label class="field-label" for="transcriptInput">Transkrip Jepang (otomatis terisi atau tempel manual)</label>
         <textarea
           id="transcriptInput"
-          placeholder="Di YouTube: buka Deskripsi → Tampilkan transkrip → salin lalu tempel di sini. Atau mode offline: satu baris per kata dengan format kanji|baca|arti"
+          placeholder="Di YouTube Safari (mode desktop): buka Deskripsi → Tampilkan transkrip → salin lalu tempel di sini. Atau offline: kanji|hiragana|arti per baris"
         ></textarea>
 
         <div class="grid-2" style="margin-top: 8px;">
@@ -766,7 +657,7 @@
           <button class="btn btn-ghost" id="btnImportManual" type="button">Parse Manual (Offline)</button>
         </div>
         <p class="hint">
-          Mode offline tanpa API key: isi satu kata per baris dengan format <code>kanji|hiragana|arti</code> (atau tempel teks tab seperti ekspor Anki).
+          Mode offline tanpa API key: isi satu kata per baris dengan format <code>kanji|hiragana|arti</code> (tabel perubahan otomatis dibuat untuk kata kerja &amp; kata sifat).
         </p>
       </div>
 
@@ -882,7 +773,7 @@
         <button type="button" class="btn btn-sm btn-ghost" id="btnCloseModal">Tutup</button>
       </div>
       <div class="modal-body">
-        <input type="search" id="modalSearch" placeholder="Cari kanji, hiragana, atau arti Indonesia..." style="margin-bottom:10px;" />
+        <input type="search" id="modalSearch" placeholder="Cari kanji, hiragana, bentuk perubahan, atau arti..." style="margin-bottom:10px;" />
         <div id="modalWordList"></div>
       </div>
     </div>
@@ -897,6 +788,480 @@
       const STORAGE_KEY = 'yomitube_flash_v1';
       const DAY_MS = 86400000;
 
+      // ===== MESIN PERUBAHAN / KONJUGASI BAHASA JEPANG =====
+      const GODAN = {
+        'う': { a: 'わ', i: 'い', e: 'え', o: 'お', te: 'って', ta: 'った' },
+        'つ': { a: 'た', i: 'ち', e: 'て', o: 'と', te: 'って', ta: 'った' },
+        'る': { a: 'ら', i: 'り', e: 'れ', o: 'ろ', te: 'って', ta: 'った' },
+        'む': { a: 'ま', i: 'み', e: 'め', o: 'も', te: 'んで', ta: 'んだ' },
+        'ぶ': { a: 'ば', i: 'び', e: 'べ', o: 'ぼ', te: 'んで', ta: 'んだ' },
+        'ぬ': { a: 'な', i: 'に', e: 'ね', o: 'の', te: 'んで', ta: 'んだ' },
+        'く': { a: 'か', i: 'き', e: 'け', o: 'こ', te: 'いて', ta: 'いた' },
+        'ぐ': { a: 'が', i: 'ぎ', e: 'げ', o: 'ご', te: 'いで', ta: 'いだ' },
+        'す': { a: 'さ', i: 'し', e: 'せ', o: 'そ', te: 'して', ta: 'した' }
+      };
+
+      const GODAN_IRU_ERU_SET = new Set([
+        '帰る', '入る', '走る', '知る', '切る', '要る', '減る', '喋る', 'しゃべる',
+        '滑る', '握る', '蹴る', '焦る', '限る', '散る', '照る', '練る', '混じる',
+        '交じる', '参る', '返る', '弄る', '齧る', '罵る', '捻る', '覆る', '蘇る',
+        '嘲る', '裏切る', '遮る', '区切る', '横切る', '千切る', '啜る', '煎る',
+        '茂る', '湿る', '滅入る', '陥る', '契る', 'かえる', 'はいる', 'はしる',
+        'しる', 'きる', 'へる', 'すべる', 'にぎる', 'ける', 'あせる', 'かぎる', 'ちる', 'まいる'
+      ]);
+
+      const KEIGO_ARU_SET = new Set(['いらっしゃる', 'おっしゃる', 'くださる', 'なさる', 'ござる']);
+
+      const NOT_KURU_SET = new Set([
+        '作る', '造る', '送る', '贈る', '配る', '怒る', '残る', '潜る', '括る',
+        '捲る', '繰る', 'つくる', 'おくる', 'くばる', 'おこる', 'のこる', 'もぐる', 'めくる'
+      ]);
+
+      const II_ADJ_SET = new Set([
+        'いい', '良い', 'よい', 'かっこいい', 'カッコいい', 'カッコ良い', '格好いい',
+        '仲がいい', '頭がいい', '調子がいい', '気分がいい', '具合がいい', '運がいい'
+      ]);
+
+      const GROUP_LABEL = {
+        godan: 'G1 五段',
+        ichidan: 'G2 一段',
+        suru: 'G3 する',
+        kuru: 'G3 来る',
+        iku: 'G1 行く',
+        aru: 'G1 ある',
+        'keigo-aru': 'Keigo G1',
+        'i-adj': 'Sifat-い',
+        'i-adj-ii': 'Sifat-い (khusus)',
+        'na-adj': 'Sifat-な'
+      };
+
+      function inferGroup(card) {
+        const jp = String(card.jp || '').replace(/[。！？!?\s]+$/g, '').trim();
+        const rd = String(card.reading || jp).replace(/[。！？!?\s]+$/g, '').trim();
+        const pos = String(card.pos || '').toLowerCase();
+        let g = String(card.group || '').toLowerCase().trim();
+
+        if (g === 'kuru' && NOT_KURU_SET.has(jp)) g = 'godan';
+        if (g === 'i-adj-ii' && (jp === '可愛い' || jp === 'かわいい')) g = 'i-adj';
+
+        if (g && g !== 'none' && GROUP_LABEL[g]) return g;
+        if (g === 'none') return 'none';
+
+        if (pos.includes('sifat-na') || pos.includes('な')) return 'na-adj';
+        if (pos.includes('sifat-i') || pos.includes('い')) {
+          if (II_ADJ_SET.has(jp) || jp.endsWith('良い')) return 'i-adj-ii';
+          return 'i-adj';
+        }
+        if (pos.includes('kerja') || pos.includes('verb')) {
+          if (KEIGO_ARU_SET.has(jp)) return 'keigo-aru';
+          if (jp === 'ある' || jp === '有る' || jp === '在る') return 'aru';
+          if (jp === '行く' || jp === 'いく' || /(?:て|で)(?:行く|いく)$/.test(jp)) return 'iku';
+          if (jp === '来る' || jp === 'くる' || /(?:て|で)(?:来る|くる)$/.test(jp)) return 'kuru';
+          if (jp.endsWith('する')) return 'suru';
+          if (NOT_KURU_SET.has(jp)) return 'godan';
+          if (GODAN_IRU_ERU_SET.has(jp)) return 'godan';
+          if (jp.endsWith('る')) {
+            const prevRd = rd.length >= 2 ? rd[rd.length - 2] : '';
+            if ('いえけせてねへめれぎじぢびぴ'.includes(prevRd)) return 'ichidan';
+            return 'godan';
+          }
+          const last = jp[jp.length - 1];
+          if (GODAN[last]) return 'godan';
+        }
+        return 'none';
+      }
+
+      function makeForm(label, jp, reading) {
+        return { label, jp, reading: reading || '' };
+      }
+
+      function buildConjugations(card) {
+        const rawJp = String(card.jp || '').replace(/[。！？!?\s]+$/g, '').trim();
+        const rawRd = String(card.reading || rawJp).replace(/[。！？!?\s]+$/g, '').trim();
+        if (!rawJp) return null;
+
+        const group = inferGroup(card);
+        if (!group || group === 'none') return null;
+
+        const f = (lbl, j, r) => makeForm(lbl, j, r);
+        const core = [];
+        const adv = [];
+
+        if (group === 'suru') {
+          const hasSuru = rawJp.endsWith('する');
+          const p = hasSuru ? rawJp.slice(0, -2) : rawJp;
+          const okRd = hasSuru ? rawRd.endsWith('する') : Boolean(rawRd);
+          const rp = okRd ? (hasSuru ? rawRd.slice(0, -2) : rawRd) : '';
+          const r = (suf) => (okRd ? rp + suf : '');
+
+          core.push(
+            f('Kamus (辞書形)', p + 'する', r('する')),
+            f('Sopan (ます形)', p + 'します', r('します')),
+            f('Sopan Negatif', p + 'しません', r('しません')),
+            f('Sopan Lampau', p + 'しました', r('しました')),
+            f('Sopan Lampau Neg.', p + 'しませんでした', r('しませんでした')),
+            f('Bentuk て', p + 'して', r('して')),
+            f('Negatif (ない形)', p + 'しない', r('しない')),
+            f('Lampau (た形)', p + 'した', r('した')),
+            f('Lampau Negatif', p + 'しなかった', r('しなかった'))
+          );
+          adv.push(
+            f('Potensial (bisa)', p + 'できる', r('できる')),
+            f('Volisional (ayo)', p + 'しよう', r('しよう')),
+            f('Ingin (たい形)', p + 'したい', r('したい')),
+            f('Syarat (〜ば)', p + 'すれば', r('すれば')),
+            f('Kalau (〜たら)', p + 'したら', r('したら')),
+            f('Pasif (di-)', p + 'される', r('される')),
+            f('Kausatif (menyuruh)', p + 'させる', r('させる')),
+            f('Perintah (命令)', p + 'しろ', r('しろ')),
+            f('Larangan (禁止)', p + 'するな', r('するな'))
+          );
+          return { group, label: GROUP_LABEL[group], core, adv };
+        }
+
+        if (group === 'kuru') {
+          const usesKanji = rawJp.endsWith('来る');
+          const usesKana = rawJp.endsWith('くる');
+          if (!usesKanji && !usesKana) return null;
+          const p = rawJp.slice(0, -2);
+          const okRd = rawRd.endsWith('くる');
+          const rp = okRd ? rawRd.slice(0, -2) : '';
+          const k = usesKanji ? '来' : null;
+          const r = (suf) => (okRd ? rp + suf : '');
+
+          core.push(
+            f('Kamus (辞書形)', p + (k ? k + 'る' : 'くる'), r('くる')),
+            f('Sopan (ます形)', p + (k ? k + 'ます' : 'きます'), r('きます')),
+            f('Sopan Negatif', p + (k ? k + 'ません' : 'きません'), r('きません')),
+            f('Sopan Lampau', p + (k ? k + 'ました' : 'きました'), r('きました')),
+            f('Sopan Lampau Neg.', p + (k ? k + 'ませんでした' : 'きませんでした'), r('きませんでした')),
+            f('Bentuk て', p + (k ? k + 'て' : 'きて'), r('きて')),
+            f('Negatif (ない形)', p + (k ? k + 'ない' : 'こない'), r('こない')),
+            f('Lampau (た形)', p + (k ? k + 'た' : 'きた'), r('きた')),
+            f('Lampau Negatif', p + (k ? k + 'なかった' : 'こなかった'), r('こなかった'))
+          );
+          adv.push(
+            f('Potensial (bisa)', p + (k ? k + 'られる' : 'こられる'), r('こられる')),
+            f('Volisional (ayo)', p + (k ? k + 'よう' : 'こよう'), r('こよう')),
+            f('Ingin (たい形)', p + (k ? k + 'たい' : 'きたい'), r('きたい')),
+            f('Syarat (〜ば)', p + (k ? k + 'れば' : 'くれば'), r('くれば')),
+            f('Kalau (〜たら)', p + (k ? k + 'たら' : 'きたら'), r('きたら')),
+            f('Pasif (di-)', p + (k ? k + 'られる' : 'こられる'), r('こられる')),
+            f('Kausatif (menyuruh)', p + (k ? k + 'させる' : 'こさせる'), r('こさせる')),
+            f('Perintah (命令)', p + (k ? k + 'い' : 'こい'), r('こい')),
+            f('Larangan (禁止)', p + (k ? k + 'るな' : 'くるな'), r('くるな'))
+          );
+          return { group, label: GROUP_LABEL[group], core, adv };
+        }
+
+        if (group === 'aru') {
+          const base = rawJp.slice(0, -1);
+          const okRd = rawRd.endsWith('る');
+          const rBase = okRd ? rawRd.slice(0, -1) : '';
+          const r = (suf) => (okRd ? rBase + suf : '');
+
+          core.push(
+            f('Kamus (辞書形)', base + 'る', r('る')),
+            f('Sopan (ます形)', base + 'ります', r('ります')),
+            f('Sopan Negatif', base + 'りません', r('りません')),
+            f('Sopan Lampau', base + 'りました', r('りました')),
+            f('Sopan Lampau Neg.', base + 'りませんでした', r('りませんでした')),
+            f('Bentuk て', base + 'って', r('って')),
+            f('Negatif (ない形)', 'ない', 'ない'),
+            f('Lampau (た形)', base + 'った', r('った')),
+            f('Lampau Negatif', 'なかった', 'なかった')
+          );
+          adv.push(
+            f('Volisional (あろう)', base + 'ろう', r('ろう')),
+            f('Syarat (〜ば)', base + 'れば', r('れば')),
+            f('Kalau (〜たら)', base + 'ったら', r('ったら'))
+          );
+          return { group, label: GROUP_LABEL[group], core, adv };
+        }
+
+        if (group === 'keigo-aru') {
+          if (!rawJp.endsWith('る')) return null;
+          const base = rawJp.slice(0, -1);
+          const okRd = rawRd.endsWith('る');
+          const rBase = okRd ? rawRd.slice(0, -1) : '';
+          const r = (suf) => (okRd ? rBase + suf : '');
+
+          core.push(
+            f('Kamus (辞書形)', base + 'る', r('る')),
+            f('Sopan (ます形)', base + 'います', r('います')),
+            f('Sopan Negatif', base + 'いません', r('いません')),
+            f('Sopan Lampau', base + 'いました', r('いました')),
+            f('Sopan Lampau Neg.', base + 'いませんでした', r('いませんでした')),
+            f('Bentuk て', base + 'って', r('って')),
+            f('Negatif (ない形)', base + 'らない', r('らない')),
+            f('Lampau (た形)', base + 'った', r('った')),
+            f('Lampau Negatif', base + 'らなかった', r('らなかった'))
+          );
+          adv.push(
+            f('Ingin (たい形)', base + 'いたい', r('いたい')),
+            f('Syarat (〜ば)', base + 'れば', r('れば')),
+            f('Kalau (〜たら)', base + 'ったら', r('ったら')),
+            f('Perintah sopan', base + 'い', r('い'))
+          );
+          return { group, label: GROUP_LABEL[group], core, adv };
+        }
+
+        if (group === 'ichidan' && rawJp.endsWith('る')) {
+          const base = rawJp.slice(0, -1);
+          const okRd = rawRd.endsWith('る');
+          const rBase = okRd ? rawRd.slice(0, -1) : '';
+          const r = (suf) => (okRd ? rBase + suf : '');
+
+          core.push(
+            f('Kamus (辞書形)', base + 'る', r('る')),
+            f('Sopan (ます形)', base + 'ます', r('ます')),
+            f('Sopan Negatif', base + 'ません', r('ません')),
+            f('Sopan Lampau', base + 'ました', r('ました')),
+            f('Sopan Lampau Neg.', base + 'ませんでした', r('ませんでした')),
+            f('Bentuk て', base + 'て', r('て')),
+            f('Negatif (ない形)', base + 'ない', r('ない')),
+            f('Lampau (た形)', base + 'た', r('た')),
+            f('Lampau Negatif', base + 'なかった', r('なかった'))
+          );
+          adv.push(
+            f('Potensial (bisa)', base + 'られる', r('られる')),
+            f('Volisional (ayo)', base + 'よう', r('よう')),
+            f('Ingin (たい形)', base + 'たい', r('たい')),
+            f('Syarat (〜ば)', base + 'れば', r('れば')),
+            f('Kalau (〜たら)', base + 'たら', r('たら')),
+            f('Pasif (di-)', base + 'られる', r('られる')),
+            f('Kausatif (menyuruh)', base + 'させる', r('させる')),
+            f('Perintah (命令)', base + 'ろ', r('ろ')),
+            f('Larangan (禁止)', base + 'るな', r('るな'))
+          );
+          return { group, label: GROUP_LABEL[group], core, adv };
+        }
+
+        if (group === 'godan' || group === 'iku' || group === 'ichidan') {
+          const last = rawJp[rawJp.length - 1];
+          const row = GODAN[last];
+          if (!row) return null;
+          const isIku = group === 'iku' || rawJp === '行く' || rawJp === 'いく' || /(?:て|で)(?:行く|いく)$/.test(rawJp);
+          const teSuf = isIku ? 'って' : row.te;
+          const taSuf = isIku ? 'った' : row.ta;
+          const base = rawJp.slice(0, -1);
+          const okRd = rawRd.endsWith(last);
+          const rBase = okRd ? rawRd.slice(0, -1) : '';
+          const r = (suf) => (okRd ? rBase + suf : '');
+
+          core.push(
+            f('Kamus (辞書形)', rawJp, okRd ? rawRd : ''),
+            f('Sopan (ます形)', base + row.i + 'ます', r(row.i + 'ます')),
+            f('Sopan Negatif', base + row.i + 'ません', r(row.i + 'ません')),
+            f('Sopan Lampau', base + row.i + 'ました', r(row.i + 'ました')),
+            f('Sopan Lampau Neg.', base + row.i + 'ませんでした', r(row.i + 'ませんでした')),
+            f('Bentuk て', base + teSuf, r(teSuf)),
+            f('Negatif (ない形)', base + row.a + 'ない', r(row.a + 'ない')),
+            f('Lampau (た形)', base + taSuf, r(taSuf)),
+            f('Lampau Negatif', base + row.a + 'なかった', r(row.a + 'なかった'))
+          );
+          adv.push(
+            f('Potensial (bisa)', base + row.e + 'る', r(row.e + 'る')),
+            f('Volisional (ayo)', base + row.o + 'う', r(row.o + 'う')),
+            f('Ingin (たい形)', base + row.i + 'たい', r(row.i + 'たい')),
+            f('Syarat (〜ば)', base + row.e + 'ば', r(row.e + 'ば')),
+            f('Kalau (〜たら)', base + taSuf + 'ら', r(taSuf + 'ら')),
+            f('Pasif (di-)', base + row.a + 'れる', r(row.a + 'れる')),
+            f('Kausatif (menyuruh)', base + row.a + 'せる', r(row.a + 'せる')),
+            f('Perintah (命令)', base + row.e, r(row.e)),
+            f('Larangan (禁止)', rawJp + 'な', okRd ? rawRd + 'な' : '')
+          );
+          return { group: isIku ? 'iku' : 'godan', label: GROUP_LABEL[isIku ? 'iku' : 'godan'], core, adv };
+        }
+
+        if (group === 'i-adj-ii') {
+          const usesYoiKanji = rawJp.endsWith('良い');
+          const usesIi = rawJp.endsWith('いい');
+          if (!usesYoiKanji && !usesIi && rawJp !== 'よい') return null;
+          const cut = rawJp === 'よい' ? 1 : 2;
+          const p = rawJp.slice(0, -cut);
+          const okRd = rawRd.endsWith('いい') || rawRd.endsWith('よい');
+          const rp = okRd ? rawRd.slice(0, -2) : '';
+          const k = usesYoiKanji ? '良' : 'よ';
+          const r = (suf) => (okRd ? rp + 'よ' + suf : '');
+
+          core.push(
+            f('Kamus', rawJp, okRd ? rawRd : ''),
+            f('Sopan', rawJp + 'です', okRd ? rawRd + 'です' : ''),
+            f('Negatif (〜くない)', p + k + 'くない', r('くない')),
+            f('Lampau (〜かった)', p + k + 'かった', r('かった')),
+            f('Lampau Negatif', p + k + 'くなかった', r('くなかった')),
+            f('Sopan Negatif', p + k + 'くないです', r('くないです')),
+            f('Sopan Lampau', p + k + 'かったです', r('かったです')),
+            f('Bentuk て', p + k + 'くて', r('くて'))
+          );
+          adv.push(
+            f('Keterangan (〜く)', p + k + 'く', r('く')),
+            f('Syarat (〜ば)', p + k + 'ければ', r('ければ')),
+            f('Kalau (〜たら)', p + k + 'かったら', r('かったら')),
+            f('Tampaknya (〜そう)', p + k + 'さそう', r('さそう')),
+            f('Kata Benda (〜さ)', p + k + 'さ', r('さ'))
+          );
+          return { group, label: GROUP_LABEL[group], core, adv };
+        }
+
+        if (group === 'i-adj' && rawJp.endsWith('い')) {
+          const base = rawJp.slice(0, -1);
+          const okRd = rawRd.endsWith('い');
+          const rBase = okRd ? rawRd.slice(0, -1) : '';
+          const r = (suf) => (okRd ? rBase + suf : '');
+          const isNai = rawJp === 'ない' || rawJp === '無い';
+
+          core.push(
+            f('Kamus', base + 'い', r('い')),
+            f('Sopan', base + 'いです', r('いです')),
+            f('Negatif (〜くない)', base + 'くない', r('くない')),
+            f('Lampau (〜かった)', base + 'かった', r('かった')),
+            f('Lampau Negatif', base + 'くなかった', r('くなかった')),
+            f('Sopan Negatif', base + 'くないです', r('くないです')),
+            f('Sopan Lampau', base + 'かったです', r('かったです')),
+            f('Bentuk て', base + 'くて', r('くて'))
+          );
+          adv.push(
+            f('Keterangan (〜く)', base + 'く', r('く')),
+            f('Syarat (〜ば)', base + 'ければ', r('ければ')),
+            f('Kalau (〜たら)', base + 'かったら', r('かったら')),
+            f('Tampaknya (〜そう)', base + (isNai ? 'さそう' : 'そう'), r(isNai ? 'さそう' : 'そう')),
+            f('Kata Benda (〜さ)', base + 'さ', r('さ'))
+          );
+          return { group, label: GROUP_LABEL[group], core, adv };
+        }
+
+        if (group === 'na-adj') {
+          const b = rawJp.endsWith('な') && rawJp.length > 1 ? rawJp.slice(0, -1) : rawJp;
+          const okRd = Boolean(rawRd);
+          const rb = okRd ? (rawRd.endsWith('な') && rawRd.length > 1 && rawJp.endsWith('な') ? rawRd.slice(0, -1) : rawRd) : '';
+          const r = (suf) => (okRd ? rb + suf : '');
+
+          core.push(
+            f('Modifier (〜な + KB)', b + 'な', r('な')),
+            f('Biasa (だ)', b + 'だ', r('だ')),
+            f('Sopan (です)', b + 'です', r('です')),
+            f('Negatif Biasa', b + 'じゃない', r('じゃない')),
+            f('Negatif Sopan', b + 'じゃありません', r('じゃありません')),
+            f('Lampau Biasa', b + 'だった', r('だった')),
+            f('Lampau Sopan', b + 'でした', r('でした')),
+            f('Lampau Negatif', b + 'じゃなかった', r('じゃなかった'))
+          );
+          adv.push(
+            f('Sopan Lampau Neg.', b + 'じゃありませんでした', r('じゃありませんでした')),
+            f('Bentuk て (で)', b + 'で', r('で')),
+            f('Keterangan (に)', b + 'に', r('に')),
+            f('Syarat (なら)', b + 'なら', r('なら')),
+            f('Kalau (だったら)', b + 'だったら', r('だったら')),
+            f('Tampaknya (そう)', b + 'そう', r('そう')),
+            f('Kata Benda (さ)', b + 'さ', r('さ'))
+          );
+          return { group, label: GROUP_LABEL[group], core, adv };
+        }
+
+        return null;
+      }
+
+      function renderConjGrid(items) {
+        return `<div class="conj-grid">${items
+          .map(
+            (it) => `
+              <button type="button" class="conj-item" data-act="speak-form" data-jp="${esc(it.jp)}" title="Ketuk untuk dengarkan">
+                <span class="conj-lbl">${esc(it.label)}</span>
+                <span class="conj-jp">${esc(it.jp)}</span>
+                ${it.reading && it.reading !== it.jp ? `<span class="conj-rd">${esc(it.reading)}</span>` : ''}
+              </button>
+            `
+          )
+          .join('')}</div>`;
+      }
+
+      function renderSurfaceBox(card) {
+        if (!card.surface || card.surface === card.jp) return '';
+        return `
+          <div class="surface-box">
+            <div class="row" style="justify-content:space-between; gap:6px;">
+              <div>
+                <span class="badge">Di video</span>
+                <span class="sf-jp">${esc(card.surface)}</span>
+              </div>
+              <button type="button" class="btn btn-sm btn-ghost" data-act="speak-form" data-jp="${esc(card.surface)}">🔊</button>
+            </div>
+            ${card.surfaceNote ? `<div class="sf-note">${esc(card.surfaceNote)}</div>` : ''}
+          </div>
+        `;
+      }
+
+      function renderConjugationBox(card, opts = {}) {
+        const conj = buildConjugations(card);
+        if (!conj) return '';
+        const total = conj.core.length + conj.adv.length;
+        const inner = `
+          <div class="conj-subhead">Dasar &amp; Sopan</div>
+          ${renderConjGrid(conj.core)}
+          ${
+            conj.adv.length > 0
+              ? opts.openAll
+                ? `<div class="conj-subhead">Lanjutan</div>${renderConjGrid(conj.adv)}`
+                : `<details class="conj-details">
+                    <summary>Perubahan lanjutan (+${conj.adv.length} bentuk)</summary>
+                    ${renderConjGrid(conj.adv)}
+                  </details>`
+              : ''
+          }
+        `;
+
+        if (opts.collapsibleAll) {
+          return `
+            <details class="conj-details" style="margin-top:8px;">
+              <summary>Perubahan lengkap • ${esc(conj.label)} (${total} bentuk)</summary>
+              <div class="conj-box" style="margin-top:0;">
+                <div class="conj-head"><span>Tabel Perubahan (活用)</span><small>Ketuk kotak untuk audio 🔊</small></div>
+                ${inner}
+              </div>
+            </details>
+          `;
+        }
+
+        return `
+          <div class="conj-box">
+            <div class="conj-head">
+              <span>Perubahan (${esc(conj.label)})</span>
+              <small>Ketuk kotak untuk audio 🔊</small>
+            </div>
+            ${inner}
+          </div>
+        `;
+      }
+
+      function renderQuickConjSummary(card) {
+        const conj = buildConjugations(card);
+        if (!conj) return '';
+        let picks = [];
+        if (conj.group === 'i-adj' || conj.group === 'i-adj-ii') {
+          picks = [conj.core[1], conj.core[2], conj.core[3], conj.core[7]];
+        } else if (conj.group === 'na-adj') {
+          picks = [conj.core[2], conj.core[3], conj.core[5], conj.adv[1]];
+        } else {
+          picks = [conj.core[1], conj.core[5], conj.core[6], conj.core[7]];
+        }
+        picks = picks.filter(Boolean);
+        return `
+          <div style="margin-top:8px; padding-top:7px; border-top:1px solid rgba(255,255,255,0.14); font-size:12px; color:var(--text);">
+            <div style="color:var(--accent-2); font-weight:700; margin-bottom:4px;">Perubahan cepat (${esc(conj.label)}) — ketuk untuk dengar:</div>
+            <div class="row" style="gap:5px;">
+              ${picks
+                .map(
+                  (p) =>
+                    `<button type="button" class="btn btn-sm btn-ghost" style="font-family:var(--font-jp); padding:4px 8px; min-height:30px; color:#fff;" data-act="speak-form" data-jp="${esc(p.jp)}">${esc(p.jp)}</button>`
+                )
+                .join('')}
+            </div>
+          </div>
+        `;
+      }
+
       const SAMPLE_DECK = {
         id: 'deck_sample_starter',
         videoId: '',
@@ -906,16 +1271,16 @@
         createdAt: Date.now(),
         transcript: '',
         cards: [
-          { jp: 'おかえり', reading: 'おかえり', romaji: 'okaeri', meaning: 'selamat datang kembali (pulang)', pos: 'ungkapan', level: 'N5', exampleJp: 'けんさん、おかえり！', exampleReading: 'けんさん、おかえり！', exampleId: 'Ken-san, selamat pulang!', timestamp: null },
-          { jp: 'ただいま', reading: 'ただいま', romaji: 'tadaima', meaning: 'aku pulang', pos: 'ungkapan', level: 'N5', exampleJp: 'ただいま帰りました。', exampleReading: 'ただいま かえりました。', exampleId: 'Aku baru saja pulang.', timestamp: null },
-          { jp: '食べる', reading: 'たべる', romaji: 'taberu', meaning: 'makan', pos: 'kata kerja', level: 'N5', exampleJp: '朝ごはんを食べます。', exampleReading: 'あさごはんを たべます。', exampleId: 'Makan sarapan pagi.', timestamp: null },
-          { jp: '飲む', reading: 'のむ', romaji: 'nomu', meaning: 'minum', pos: 'kata kerja', level: 'N5', exampleJp: '水を飲みたいです。', exampleReading: 'みずを のみたいです。', exampleId: 'Ingin minum air.', timestamp: null },
-          { jp: '帰る', reading: 'かえる', romaji: 'kaeru', meaning: 'pulang', pos: 'kata kerja', level: 'N5', exampleJp: 'もう家に帰ろう。', exampleReading: 'もう いえに かえろう。', exampleId: 'Ayo pulang ke rumah sekarang.', timestamp: null },
-          { jp: '疲れる', reading: 'つかれる', romaji: 'tsukareru', meaning: 'lelah / capek', pos: 'kata kerja', level: 'N4', exampleJp: '今日はちょっと疲れました。', exampleReading: 'きょうは ちょっと つかれました。', exampleId: 'Hari ini agak capek.', timestamp: null },
-          { jp: '天気', reading: 'てんき', romaji: 'tenki', meaning: 'cuaca', pos: 'kata benda', level: 'N5', exampleJp: '今日はいい天気ですね。', exampleReading: 'きょうは いいてんきですね。', exampleId: 'Hari ini cuacanya bagus ya.', timestamp: null },
-          { jp: '時間', reading: 'じかん', romaji: 'jikan', meaning: 'waktu / jam', pos: 'kata benda', level: 'N5', exampleJp: '時間がありません。', exampleReading: 'じかんが ありません。', exampleId: 'Tidak ada waktu.', timestamp: null },
-          { jp: '美味しい', reading: 'おいしい', romaji: 'oishii', meaning: 'enak / lezat', pos: 'kata sifat-i', level: 'N5', exampleJp: 'このラーメンは美味しいです。', exampleReading: 'この ラーメンは おいしいです。', exampleId: 'Ramen ini enak.', timestamp: null },
-          { jp: '大丈夫', reading: 'だいじょうぶ', romaji: 'daijoubu', meaning: 'tidak apa-apa / aman', pos: 'kata sifat-na', level: 'N5', exampleJp: '大丈夫ですか？', exampleReading: 'だいじょうぶですか？', exampleId: 'Apa kamu tidak apa-apa?', timestamp: null }
+          { jp: 'おかえり', reading: 'おかえり', romaji: 'okaeri', meaning: 'selamat datang kembali (pulang)', pos: 'ungkapan', group: 'none', surface: '', surfaceNote: '', level: 'N5', exampleJp: 'けんさん、おかえり！', exampleReading: 'けんさん、おかえり！', exampleId: 'Ken-san, selamat pulang!', timestamp: null },
+          { jp: 'ただいま', reading: 'ただいま', romaji: 'tadaima', meaning: 'aku pulang', pos: 'ungkapan', group: 'none', surface: '', surfaceNote: '', level: 'N5', exampleJp: 'ただいま帰りました。', exampleReading: 'ただいま かえりました。', exampleId: 'Aku baru saja pulang.', timestamp: null },
+          { jp: '食べる', reading: 'たべる', romaji: 'taberu', meaning: 'makan', pos: 'kata kerja', group: 'ichidan', surface: '食べちゃった', surfaceNote: 'bentuk kasual lampau dari てしまう', level: 'N5', exampleJp: '朝ごはんを食べます。', exampleReading: 'あさごはんを たべます。', exampleId: 'Makan sarapan pagi.', timestamp: null },
+          { jp: '飲む', reading: 'のむ', romaji: 'nomu', meaning: 'minum', pos: 'kata kerja', group: 'godan', surface: '', surfaceNote: '', level: 'N5', exampleJp: '水を飲みたいです。', exampleReading: 'みずを のみたいです。', exampleId: 'Ingin minum air.', timestamp: null },
+          { jp: '帰る', reading: 'かえる', romaji: 'kaeru', meaning: 'pulang', pos: 'kata kerja', group: 'godan', surface: '帰りました', surfaceNote: 'bentuk sopan lampau (ました)', level: 'N5', exampleJp: 'もう家に帰ろう。', exampleReading: 'もう いえに かえろう。', exampleId: 'Ayo pulang ke rumah sekarang.', timestamp: null },
+          { jp: '疲れる', reading: 'つかれる', romaji: 'tsukareru', meaning: 'lelah / capek', pos: 'kata kerja', group: 'ichidan', surface: '疲れました', surfaceNote: 'bentuk sopan lampau (ました)', level: 'N4', exampleJp: '今日はちょっと疲れました。', exampleReading: 'きょうは ちょっと つかれました。', exampleId: 'Hari ini agak capek.', timestamp: null },
+          { jp: '天気', reading: 'てんき', romaji: 'tenki', meaning: 'cuaca', pos: 'kata benda', group: 'none', surface: '', surfaceNote: '', level: 'N5', exampleJp: '今日はいい天気ですね。', exampleReading: 'きょうは いいてんきですね。', exampleId: 'Hari ini cuacanya bagus ya.', timestamp: null },
+          { jp: '時間', reading: 'じかん', romaji: 'jikan', meaning: 'waktu / jam', pos: 'kata benda', group: 'none', surface: '', surfaceNote: '', level: 'N5', exampleJp: '時間がありません。', exampleReading: 'じかんが ありません。', exampleId: 'Tidak ada waktu.', timestamp: null },
+          { jp: '美味しい', reading: 'おいしい', romaji: 'oishii', meaning: 'enak / lezat', pos: 'kata sifat-i', group: 'i-adj', surface: '', surfaceNote: '', level: 'N5', exampleJp: 'このラーメンは美味しいです。', exampleReading: 'この ラーメンは おいしいです。', exampleId: 'Ramen ini enak.', timestamp: null },
+          { jp: '大丈夫', reading: 'だいじょうぶ', romaji: 'daijoubu', meaning: 'tidak apa-apa / aman', pos: 'kata sifat-na', group: 'na-adj', surface: '', surfaceNote: '', level: 'N5', exampleJp: '大丈夫ですか？', exampleReading: 'だいじょうぶですか？', exampleId: 'Apa kamu tidak apa-apa?', timestamp: null }
         ].map((c, idx) => normalizeCard({ ...c, id: `sample_${idx}` }))
       };
 
@@ -937,15 +1302,20 @@
       }
 
       function normalizeCard(raw) {
+        const rawSurface = String(raw.surface || '').trim();
+        const jp = String(raw.jp || '').trim();
         return {
           id: raw.id && typeof raw.id === 'string' && !raw.id.includes(' ')
             ? raw.id
             : `c_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-          jp: String(raw.jp || '').trim(),
-          reading: String(raw.reading || raw.jp || '').trim(),
+          jp,
+          reading: String(raw.reading || jp).trim(),
           romaji: String(raw.romaji || '').trim(),
-          meaning: String(raw.meaning || '').trim(),
+          meaning: String(raw.meaning || raw.id || '').trim(),
           pos: String(raw.pos || 'ungkapan').trim().toLowerCase(),
+          group: String(raw.group || '').trim().toLowerCase(),
+          surface: rawSurface && rawSurface !== jp ? rawSurface : '',
+          surfaceNote: rawSurface && rawSurface !== jp ? String(raw.surfaceNote || '').trim() : '',
           level: String(raw.level || 'Harian').trim(),
           exampleJp: String(raw.exampleJp || '').trim(),
           exampleReading: String(raw.exampleReading || '').trim(),
@@ -1258,7 +1628,7 @@
         const btn = $('btnGenerateAI');
         btn.disabled = true;
         btn.textContent = 'AI memproses...';
-        setYtStatus('info', 'Gemini sedang memecah transkrip menjadi kosakata JP → ID...');
+        setYtStatus('info', 'Gemini sedang memecah transkrip + bentuk perubahan JP → ID...');
 
         try {
           const urlInput = $('ytUrl').value.trim();
@@ -1302,7 +1672,7 @@
 
           $('transcriptInput').value = '';
           $('deckTitle').value = '';
-          setYtStatus('ok', `Berhasil membuat deck "${newDeck.title}" dengan ${newDeck.cards.length} kartu!`);
+          setYtStatus('ok', `Berhasil membuat deck "${newDeck.title}" dengan ${newDeck.cards.length} kartu lengkap beserta perubahannya!`);
           showToast(`+${newDeck.cards.length} kartu ditambahkan`);
         } catch {
           setYtStatus('err', 'Gagal menghubungi /api/generate. Cek koneksi atau konfigurasi Vercel.');
@@ -1330,8 +1700,21 @@
           const meaning = (parts.length >= 3 ? parts[2] : parts[1]).trim();
           const exampleJp = (parts[3] || '').trim();
           const exampleId = (parts[4] || '').trim();
+          const group = (parts[5] || '').trim().toLowerCase();
           if (!jp || !meaning) continue;
-          cards.push(normalizeCard({ jp, reading, romaji: '', meaning, pos: 'ungkapan', level: 'Manual', exampleJp, exampleReading: '', exampleId }));
+          cards.push(
+            normalizeCard({
+              jp,
+              reading,
+              romaji: '',
+              meaning,
+              pos: group.includes('adj') ? (group === 'na-adj' ? 'kata sifat-na' : 'kata sifat-i') : jp.endsWith('る') || GODAN[jp[jp.length - 1]] ? 'kata kerja' : 'ungkapan',
+              group,
+              exampleJp,
+              exampleReading: '',
+              exampleId
+            })
+          );
         }
 
         if (cards.length === 0) {
@@ -1409,20 +1792,26 @@
         const srs = getSrs(card, dir);
         const showFuri = state.settings.showFurigana;
         const showRom = state.settings.showRomaji;
-        const pct = Math.round(((flashSession.index) / flashSession.queue.length) * 100);
+        const pct = Math.round((flashSession.index / flashSession.queue.length) * 100);
         const isMastered = (srs.streak || 0) >= 3;
+        const grp = inferGroup(card);
+        const grpLabel = grp && grp !== 'none' ? GROUP_LABEL[grp] : '';
 
         const frontHtml = dir === 'jp-id'
           ? `
               <div class="jp-main">${esc(card.jp)}</div>
               ${showFuri && card.reading && card.reading !== card.jp ? `<div class="reading-text">${esc(card.reading)}</div>` : ''}
               ${showRom && card.romaji ? `<div class="romaji-text">${esc(card.romaji)}</div>` : ''}
-              <p class="hint" style="margin-top:16px;">Ketuk kartu untuk melihat arti</p>
+              ${grpLabel ? `<div style="margin-top:6px;"><span class="badge grp">${esc(grpLabel)}</span></div>` : ''}
+              <p class="hint" style="margin-top:14px;">Ketuk kartu untuk melihat arti &amp; perubahannya</p>
             `
           : `
               <div class="meaning-main">${esc(card.meaning)}</div>
-              <span class="badge">${esc(card.pos)}</span>
-              <p class="hint" style="margin-top:16px;">Ketuk kartu untuk melihat bahasa Jepangnya</p>
+              <div>
+                <span class="badge">${esc(card.pos)}</span>
+                ${grpLabel ? `<span class="badge grp">${esc(grpLabel)}</span>` : ''}
+              </div>
+              <p class="hint" style="margin-top:14px;">Ketuk kartu untuk melihat bahasa Jepang &amp; perubahannya</p>
             `;
 
         const backHtml = `
@@ -1432,9 +1821,12 @@
           <div class="meaning-main" style="font-size:22px; color:#fff;">${esc(card.meaning)}</div>
           <div>
             <span class="badge">${esc(card.pos)}</span>
+            ${grpLabel ? `<span class="badge grp">${esc(grpLabel)}</span>` : ''}
             <span class="badge">${esc(card.level)}</span>
             <span class="badge ${isMastered ? 'ok' : ''}">${isMastered ? 'Dikuasai' : `Streak ${srs.streak || 0}/3`}</span>
           </div>
+          ${renderSurfaceBox(card)}
+          ${renderConjugationBox(card)}
           ${
             card.exampleJp
               ? `<div class="example-box">
@@ -1634,7 +2026,9 @@
                 ? `<div class="status show ${q.options[quizSession.pickedIdx]?.isCorrect ? 'ok' : 'err'}" style="margin-top:12px;">
                     <strong>${q.options[quizSession.pickedIdx]?.isCorrect ? 'Benar!' : 'Kurang tepat.'}</strong>
                     ${esc(card.jp)} (${esc(card.reading)}) = ${esc(card.meaning)}
-                    ${card.exampleJp ? `<div style="margin-top:5px; font-family:var(--font-jp); color:var(--text);">${esc(card.exampleJp)}</div>` : ''}
+                    ${card.surface ? `<div style="margin-top:5px; color:#fff;">Di video: <strong style="font-family:var(--font-jp);">${esc(card.surface)}</strong>${card.surfaceNote ? ` — ${esc(card.surfaceNote)}` : ''}</div>` : ''}
+                    ${renderQuickConjSummary(card)}
+                    ${card.exampleJp ? `<div style="margin-top:6px; font-family:var(--font-jp); color:var(--text);">${esc(card.exampleJp)}</div>` : ''}
                   </div>
                   <button type="button" class="btn btn-primary" data-act="quiz-next" style="width:100%; margin-top:10px;">
                     ${quizSession.index + 1 < quizSession.questions.length ? 'Lanjut →' : 'Lihat Hasil'}
@@ -1846,7 +2240,7 @@
         renderMatch();
       }
 
-      // MODAL
+      // MODAL DAFTAR KATA
       function openWordsModal(deckId) {
         modalDeckId = deckId;
         $('modalSearch').value = '';
@@ -1860,13 +2254,21 @@
         $('modalTitle').textContent = `${deck.title} (${deck.cards.length} kata)`;
         const q = $('modalSearch').value.trim().toLowerCase();
         const filtered = q
-          ? deck.cards.filter(
-              (c) =>
+          ? deck.cards.filter((c) => {
+              if (
                 c.jp.toLowerCase().includes(q) ||
                 c.reading.toLowerCase().includes(q) ||
                 c.romaji.toLowerCase().includes(q) ||
-                c.meaning.toLowerCase().includes(q)
-            )
+                c.meaning.toLowerCase().includes(q) ||
+                (c.surface && c.surface.toLowerCase().includes(q))
+              ) return true;
+              const conj = buildConjugations(c);
+              if (conj) {
+                const all = [...conj.core, ...conj.adv];
+                return all.some((it) => it.jp.toLowerCase().includes(q) || it.reading.toLowerCase().includes(q));
+              }
+              return false;
+            })
           : deck.cards;
 
         if (filtered.length === 0) {
@@ -1875,25 +2277,32 @@
         }
 
         $('modalWordList').innerHTML = filtered
-          .map(
-            (c) => `
+          .map((c) => {
+            const grp = inferGroup(c);
+            const grpLabel = grp && grp !== 'none' ? GROUP_LABEL[grp] : '';
+            return `
               <div class="word-row">
-                <div style="flex:1; min-width:0;">
-                  <div class="w-jp">${esc(c.jp)} <span class="w-sub">${esc(c.reading !== c.jp ? c.reading : '')}</span></div>
-                  <div class="w-id">${esc(c.meaning)}</div>
-                  <div style="margin-top:4px;">
-                    <span class="badge">${esc(c.pos)}</span>
-                    <span class="badge">JP→ID ${c.srsJpId.streak || 0}/3</span>
-                    ${deck.videoId && c.timestamp !== null ? `<button type="button" class="btn btn-sm btn-ghost" data-act="modal-ts" data-vid="${esc(deck.videoId)}" data-ts="${c.timestamp}">▶ ${formatTime(c.timestamp)}</button>` : ''}
+                <div class="word-row-top">
+                  <div style="flex:1; min-width:0;">
+                    <div class="w-jp">${esc(c.jp)} <span class="w-sub">${esc(c.reading !== c.jp ? c.reading : '')}</span></div>
+                    <div class="w-id">${esc(c.meaning)}</div>
+                    <div style="margin-top:4px;">
+                      <span class="badge">${esc(c.pos)}</span>
+                      ${grpLabel ? `<span class="badge grp">${esc(grpLabel)}</span>` : ''}
+                      <span class="badge">JP→ID ${c.srsJpId.streak || 0}/3</span>
+                      ${deck.videoId && c.timestamp !== null ? `<button type="button" class="btn btn-sm btn-ghost" data-act="modal-ts" data-vid="${esc(deck.videoId)}" data-ts="${c.timestamp}">▶ ${formatTime(c.timestamp)}</button>` : ''}
+                    </div>
+                  </div>
+                  <div class="row" style="flex-direction:column; gap:5px;">
+                    <button type="button" class="btn btn-sm btn-ghost" data-act="modal-speak" data-jp="${esc(c.jp)}">🔊</button>
+                    <button type="button" class="btn btn-sm btn-bad" data-act="modal-del" data-cid="${esc(c.id)}">✕</button>
                   </div>
                 </div>
-                <div class="row" style="flex-direction:column; gap:5px;">
-                  <button type="button" class="btn btn-sm btn-ghost" data-act="modal-speak" data-jp="${esc(c.jp)}">🔊</button>
-                  <button type="button" class="btn btn-sm btn-bad" data-act="modal-del" data-cid="${esc(c.id)}">✕</button>
-                </div>
+                ${renderSurfaceBox(c)}
+                ${renderConjugationBox(c, { collapsibleAll: true, openAll: true })}
               </div>
-            `
-          )
+            `;
+          })
           .join('');
       }
 
@@ -2071,7 +2480,9 @@
           e.stopPropagation();
           const act = btn.dataset.act;
           const item = flashSession.queue[flashSession.index];
-          if (act === 'speak-main' && item) {
+          if (act === 'speak-form') {
+            speakJa(btn.dataset.jp);
+          } else if (act === 'speak-main' && item) {
             speakJa(item.card.jp);
           } else if (act === 'speak-ex' && item) {
             speakJa(item.card.exampleJp);
@@ -2098,6 +2509,8 @@
           }
           return;
         }
+        // Jangan balik kartu saat membuka detail/menekan area tabel perubahan
+        if (e.target.closest('details, .conj-box, .surface-box, .example-box')) return;
         if (e.target.closest('#flashcardBox')) {
           flashSession.flipped = !flashSession.flipped;
           renderFlash();
@@ -2122,7 +2535,9 @@
         if (!btn || !quizSession) return;
         const act = btn.dataset.act;
         const q = quizSession.questions[quizSession.index];
-        if (act === 'quiz-speak' && q) {
+        if (act === 'speak-form') {
+          speakJa(btn.dataset.jp);
+        } else if (act === 'quiz-speak' && q) {
           speakJa(q.item.card.jp);
         } else if (act === 'quiz-pick' && q && !quizSession.answered) {
           const idx = parseInt(btn.dataset.idx, 10);
@@ -2182,7 +2597,9 @@
         const btn = e.target.closest('button[data-act]');
         if (!btn) return;
         const act = btn.dataset.act;
-        if (act === 'modal-speak') {
+        if (act === 'speak-form') {
+          speakJa(btn.dataset.jp);
+        } else if (act === 'modal-speak') {
           speakJa(btn.dataset.jp);
         } else if (act === 'modal-ts') {
           $('wordsModal').classList.remove('open');
